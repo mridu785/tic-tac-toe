@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#101522">
+<title>Tic Tac Toe Online</title>
+<style>
+  :root {
+    --bg: #101522;
+    --bg-card: #1a2235;
+    --bg-card2: #232d45;
+    --bg-input: #141b2d;
+    --accent: #356CF5;
+    --accent2: #7C5CFC;
+    --accent-glow: rgba(53,108,245,0.25);
+    --text: #f0f4ff;
+    --text-dim: #8892b0;
+    --x-color: #4da3ff;
+    --o-color: #ff6b9d;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+  }
+  #app {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100dvh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px;
+  }
+  .screen {
+    display: none;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding: 24px 0 32px;
+    animation: fadeIn 0.3s ease;
+  }
+  .screen.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Typography */
+  h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.35rem; }
+  h3 { font-size: 1.1rem; }
+  p { line-height: 1.6; color: var(--text-dim); }
+  .text-dim { color: var(--text-dim); }
+  .text-center { text-align: center; }
+  .text-sm { font-size: 0.85rem; }
+  .text-xs { font-size: 0.75rem; }
+  .fw-bold { font-weight: 700; }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .card-sm { padding: 14px 16px; border-radius: var(--radius-sm); }
+
+  /* Buttons */
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 15px 20px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+    color: var(--text);
+    background: var(--bg-card2);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    box-shadow: 0 4px 20px var(--accent-glow);
+  }
+  .btn-secondary { background: var(--bg-card2); border: 1px solid rgba(255,255,255,0.08); }
+  .btn-danger { background: rgba(231,76,60,0.12); color: var(--danger); border: 1px solid rgba(231,76,60,0.25); }
+  .btn-ghost { background: transparent; color: var(--text-dim); }
+  .btn-sm { padding: 10px 16px; font-size: 0.9rem; }
+  .btn-icon { width: 44px; height: 44px; padding: 0; border-radius: 50%; flex-shrink: 0; }
+  .btn-row { display: flex; gap: 10px; }
+  .btn-row .btn { flex: 1; }
+
+  /* Inputs */
+  .input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--bg-input);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input:focus { border-color: var(--accent); }
+  .input::placeholder { color: var(--text-dim); }
+  .input-code {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  /* Header */
+  .app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0 20px;
+  }
+  .app-header .back-btn {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: none;
+    color: var(--text);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .app-header .back-btn:active { background: var(--bg-card2); }
+  .app-header h2 { flex: 1; text-align: center; margin-right: 40px; }
+
+  /* Avatar */
+  .avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .avatar-lg { width: 72px; height: 72px; font-size: 2rem; }
+  .avatar-sm { width: 36px; height: 36px; font-size: 1rem; }
+
+  /* Online dot */
+  .online-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    display: inline-block;
+    margin-right: 6px;
+  }
+  .online-dot.offline { background: var(--danger); }
+
+  /* Toast */
+  #toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: calc(100% - 48px);
+    max-width: 400px;
+    pointer-events: none;
+  }
+  .toast {
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-card2);
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    animation: toastIn 0.25s ease;
+    border-left: 3px solid var(--accent);
+    pointer-events: auto;
+  }
+  .toast.error { border-left-color: var(--danger); }
+  .toast.success { border-left-color: var(--success); }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Splash */
+  #screen-splash {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+  .logo-mark {
+    width: 88px; height: 88px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 12px 40px var(--accent-glow);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  .spinner {
+    width: 24px; height: 24px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 16px auto 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Home profile */
+  .profile-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    background: linear-gradient(135deg, rgba(53,108,245,0.12), rgba(124,92,252,0.08));
+    border: 1px solid rgba(53,108,245,0.15);
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+  }
+  .profile-info { flex: 1; min-width: 0; }
+  .profile-info .name { font-size: 1.15rem; font-weight: 700; margin-bottom: 2px; }
+  .profile-info .status { font-size: 0.8rem; color: var(--text-dim); display: flex; align-items: center; }
+
+  /* Stats */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .stat-box {
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    padding: 14px 8px;
+    text-align: center;
+  }
+  .stat-box .val { font-size: 1.5rem; font-weight: 800; }
+  .stat-box .lbl { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 2px; }
+  .stat-box.win .val { color: var(--success); }
+  .stat-box.loss .val { color: var(--danger); }
+  .stat-box.draw .val { color: var(--warning); }
+
+  /* Home menu */
+  .home-menu { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-align: left;
+    color: var(--text);
+    font-family: var(--font);
+  }
+  .menu-btn:active { transform: scale(0.98); background: var(--bg-card2); }
+  .menu-btn .icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .menu-btn .icon.blue { background: rgba(53,108,245,0.15); }
+  .menu-btn .icon.violet { background: rgba(124,92,252,0.15); }
+  .menu-btn .icon.green { background: rgba(46,204,113,0.15); }
+  .menu-btn .icon.orange { background: rgba(243,156,18,0.15); }
+  .menu-btn .icon.gray { background: rgba(136,146,176,0.15); }
+  .menu-btn .menu-text { flex: 1; }
+  .menu-btn .menu-text .title { font-weight: 700; font-size: 1rem; }
+  .menu-btn .menu-text .sub { font-size: 0.78rem; color: var(--text-dim); margin-top: 2px; }
+  .menu-btn .chev { color: var(--text-dim); font-size: 1.1rem; }
+
+  /* Board */
+  .board-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .players-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+  }
+  .player-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    flex: 1;
+    min-width: 0;
+    transition: box-shadow 0.3s;
+  }
+  .player-chip.active {
+    box-shadow: 0 0 0 2px var(--accent);
+    background: rgba(53,108,245,0.1);
+  }
+  .player-chip .p-name { font-size: 0.8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player-chip .p-sym { font-size: 0.7rem; color: var(--text-dim); }
+  .vs-badge { font-size: 0.7rem; font-weight: 700; color: var(--text-dim); padding: 0 4px; }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1;
+  }
+  .cell {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    user-select: none;
+    color: transparent;
+    position: relative;
+  }
+  .cell:active:not(.taken) { background: var(--bg-card2); transform: scale(0.96); }
+  .cell.taken { cursor: default; }
+  .cell.x { color: var(--x-color); text-shadow: 0 0 24px rgba(77,163,255,0.3); }
+  .cell.o { color: var(--o-color); text-shadow: 0 0 24px rgba(255,107,157,0.3); }
+  .cell.win { animation: winPulse 0.8s ease infinite alternate; }
+  @keyframes winPulse {
+    from { background: var(--bg-card); box-shadow: inset 0 0 0 2px transparent; }
+    to { background: rgba(53,108,245,0.18); box-shadow: inset 0 0 0 2px var(--accent); }
+  }
+
+  .turn-indicator {
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-align: center;
+    transition: background 0.3s, color 0.3s;
+  }
+  .turn-indicator.my-turn { background: rgba(53,108,245,0.15); color: var(--accent); }
+  .turn-indicator.opp-turn { background: var(--bg-card); color: var(--text-dim); }
+  .turn-indicator.waiting { background: rgba(243,156,18,0.1); color: var(--warning); }
+
+  /* Waiting room */
+  .waiting-code {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 0.25em;
+    text-align: center;
+    padding: 20px;
+    background: var(--bg-input);
+    border-radius: var(--radius);
+    border: 1px dashed rgba(53,108,245,0.3);
+    color: var(--accent);
+    margin: 16px 0;
+    user-select: all;
+  }
+  .waiting-players { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+  .waiting-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+  }
+  .waiting-player .slot-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; }
+  .waiting-player .slot-name { font-weight: 600; font-size: 0.95rem; }
+  .waiting-player.empty { border: 1px dashed rgba(255,255,255,0.08); opacity: 0.6; }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulseDot 1.2s ease-in-out infinite; }
+  @keyframes pulseDot { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  /* Result */
+  .result-icon {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    margin: 0 auto 16px;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes popIn { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-icon.win { background: rgba(46,204,113,0.15); }
+  .result-icon.loss { background: rgba(231,76,60,0.15); }
+  .result-icon.draw { background: rgba(243,156,18,0.15); }
+  .result-title { font-size: 1.6rem; font-weight: 800; text-align: center; margin-bottom: 6px; }
+  .result-sub { text-align: center; color: var(--text-dim); margin-bottom: 24px; }
+
+  /* Setup screen */
+  .setup-box {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-top: 16px;
+  }
+  .setup-box code {
+    background: var(--bg-input);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: var(--accent);
+    word-break: break-all;
+  }
+  .setup-box pre {
+    background: var(--bg-input);
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: 10px;
+  }
+
+  /* Leaderboard */
+  .lb-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+  }
+  .lb-rank { font-weight: 800; font-size: 1rem; width: 28px; text-align: center; color: var(--text-dim); }
+  .lb-rank.top1 { color: #ffd700; }
+  .lb-rank.top2 { color: #c0c0c0; }
+  .lb-rank.top3 { color: #cd7f32; }
+  .lb-info { flex: 1; min-width: 0; }
+  .lb-info .lb-name { font-weight: 600; font-size: 0.9rem; }
+  .lb-info .lb-stats { font-size: 0.72rem; color: var(--text-dim); }
+  .lb-wins { font-weight: 800; color: var(--success); font-size: 1rem; }
+
+  /* Settings */
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-label { font-weight: 600; font-size: 0.95rem; }
+  .setting-desc { font-size: 0.75rem; color: var(--text-dim); margin-top: 2px; }
+  .toggle {
+    width: 48px; height: 28px;
+    border-radius: 999px;
+    background: var(--bg-input);
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .toggle.on { background: var(--accent); border-color: var(--accent); }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    top: 2px; left: 2px;
+    transition: transform 0.2s;
+  }
+  .toggle.on::after { transform: translateX(20px); }
+
+  .avatar-picker { display: flex; gap: 8px; flex-wrap: wrap; }
+  .avatar-option {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    background: var(--bg-card2);
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .avatar-option.selected { border-color: var(--accent); }
+
+  /* Misc */
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .mb-16 { margin-bottom: 16px; }
+  .mb-24 { margin-bottom: 24px; }
+  .flex-1 { flex: 1; }
+  .gap-8 { gap: 8px; }
+  .gap-12 { gap: 12px; }
+  .row { display: flex; align-items: center; }
+  .col { display: flex; flex-direction: column; }
+  .hidden { display: none !important; }
+  .relative { position: relative; }
+
+  @media (min-width: 480px) {
+    #app { padding: 0 24px; }
+    .screen { padding: 32px 0 40px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ SPLASH ============ -->
+  <section id="screen-splash" class="screen active">
+    <div class="logo-mark">#</div>
+    <h1>Tic Tac Toe Online</h1>
+    <p class="text-dim text-sm">Multiplayer. Real-time. Anywhere.</p>
+    <div class="spinner" id="splash-spinner"></div>
+    <p class="text-xs text-dim mt-16" id="splash-status">Connecting to game servers…</p>
+  </section>
+
+  <!-- ============ SETUP (missing Firebase config) ============ -->
+  <section id="screen-setup" class="screen">
+    <div class="app-header">
+      <div style="width:40px"></div>
+      <h2>Setup Required</h2>
+      <div style="width:40px"></div>
+    </div>
+    <div class="setup-box">
+      <h3>⚠️ Firebase Configuration Missing</h3>
+      <p class="mt-8 text-sm">This game requires a Firebase project to enable online multiplayer. Follow the steps below and paste your config into the <code>firebaseConfig</code> object inside the HTML file.</p>
+      <div class="mt-16">
+        <p class="fw-bold text-sm">Quick steps:</p>
+        <ol style="padding-left:18px; margin-top:8px; font-size:0.85rem; color:var(--text-dim); line-height:2;">
+          <li>Create a project at <code>console.firebase.google.com</code></li>
+          <li>Enable <strong>Anonymous Authentication</strong></li>
+          <li>Create a <strong>Realtime Database</strong></li>
+          <li>Set database rules (see setup guide below)</li>
+          <li>Copy your web app config into <code>firebaseConfig</code></li>
+        </ol>
+      </div>
+      <div class="mt-16">
+        <p class="fw-bold text-sm">Where to paste config:</p>
+        <pre>const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  databaseURL: "YOUR_DATABASE_URL",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};</pre>
+      </div>
+      <p class="text-xs text-dim mt-16">After updating the file, reload this page. For full setup instructions including security rules and GitHub Pages deployment, see the setup guide provided with this file.</p>
+    </div>
+  </section>
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home" class="screen">
+    <div class="app-header">
+      <div style="width:40px"></div>
+      <h2 style="margin-right:0">Tic Tac Toe</h2>
+      <button class="back-btn" onclick="showScreen('screen-settings')" aria-label="Settings">⚙️</button>
+    </div>
+
+    <div class="profile-card">
+      <div class="avatar avatar-lg" id="home-avatar">😎</div>
+      <div class="profile-info">
+        <div class="name" id="home-nickname">Player</div>
+        <div class="status"><span class="online-dot"></span> <span id="home-online-text">Online</span></div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box win"><div class="val" id="stat-wins">0</div><div class="lbl">Wins</div></div>
+      <div class="stat-box loss"><div class="val" id="stat-losses">0</div><div class="lbl">Losses</div></div>
+      <div class="stat-box draw"><div class="val" id="stat-draws">0</div><div class="lbl">Draws</div></div>
+    </div>
+
+    <div class="home-menu">
+      <button class="menu-btn" onclick="handlePlayOnline()">
+        <div class="icon blue">⚡</div>
+        <div class="menu-text"><div class="title">Play Online</div><div class="sub">Find a random opponent</div></div>
+        <div class="chev">›</div>
+      </button>
+      <button class="menu-btn" onclick="showScreen('screen-friend')">
+        <div class="icon violet">👥</div>
+        <div class="menu-text"><div class="title">Play with Friend</div><div class="sub">Create or join a private room</div></div>
+        <div class="chev">›</div>
+      </button>
+      <button class="menu-btn" onclick="showScreen('screen-howto')">
+        <div class="icon green">📖</div>
+        <div class="menu-text"><div class="title">How to Play</div><div class="sub">Learn the rules</div></div>
+        <div class="chev">›</div>
+      </button>
+      <button class="menu-btn" onclick="showLeaderboard()">
+        <div class="icon orange">🏆</div>
+        <div class="menu-text"><div class="title">Leaderboard</div><div class="sub">Top players</div></div>
+        <div class="chev">›</div>
+      </button>
+      <button class="menu-btn" onclick="showScreen('screen-settings')">
+        <div class="icon gray">⚙️</div>
+        <div class="menu-text"><div class="title">Settings</div><div class="sub">Profile, sound & preferences</div></div>
+        <div class="chev">›</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ ONLINE MATCHMAKING ============ -->
+  <section id="screen-online" class="screen">
+    <div class="app-header">
+      <button class="back-btn" onclick="cancelMatchmaking()" aria-label="Back">←</button>
+      <h2>Play Online</h2>
+      <div style="width:40px"></div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+      <div class="logo-mark" style="width:64px;height:64px;font-size:1.8rem;animation:pulse 1.5s ease-in-out infinite;">⚡</div>
+      <h3 class="mt-16" id="matchmaking-title">Finding an opponent…</h3>
+      <p class="text-dim text-sm mt-8" id="matchmaking-sub">Searching for players near you</p>
+      <div class="spinner" style="margin-top:20px;"></div>
+      <p class="text-xs text-dim mt-24" id="matchmaking-queue-info"></p>
+    </div>
+    <button class="btn btn-danger mt-24" onclick="cancelMatchmaking()">Cancel Matchmaking</button>
+  </section>
+
+  <!-- ============ FRIEND (Create / Join) ============ -->
+  <section id="screen-friend" class="screen">
+    <div class="app-header">
+      <button class="back-btn" onclick="showScreen('screen-home')" aria-label="Back">←</button>
+      <h2>Play with Friend</h2>
+      <div style="width:40px"></div>
+    </div>
+
+    <div class="card mb-24">
+      <h3>Create Room</h3>
+      <p class="text-sm mt-8">Generate a room code and share it with a friend.</p>
+      <button class="btn btn-primary mt-16" id="btn-create-room" onclick="handleCreateRoom()">Create Room</button>
+    </div>
+
+    <div class="card">
+      <h3>Join Room</h3>
+      <p class="text-sm mt-8">Enter the 6-character code shared by your friend.</p>
+      <input type="text" class="input input-code mt-16" id="join-code-input" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button class="btn btn-secondary mt-16" id="btn-join-room" onclick="handleJoinRoom()">Join Room</button>
+      <p class="text-xs text-dim mt-8" id="join-error" style="color:var(--danger)"></p>
+    </div>
+  </section>
+
+  <!-- ============ WAITING ROOM ============ -->
+  <section id="screen-waiting" class="screen">
+    <div class="app-header">
+      <button class="back-btn" onclick="leaveRoom()" aria-label="Leave">←</button>
+      <h2>Waiting Room</h2>
+      <div style="width:40px"></div>
+    </div>
+
+    <div class="card text-center">
+      <p class="text-dim text-sm">Share this code with your friend</p>
+      <div class="waiting-code" id="waiting-code">------</div>
+      <div class="btn-row">
+        <button class="btn btn-secondary btn-sm" onclick="copyRoomCode()">📋 Copy Code</button>
+        <button class="btn btn-secondary btn-sm" onclick="shareRoom()">📤 Share</button>
+      </div>
+    </div>
+
+    <div class="waiting-players">
+      <div class="waiting-player" id="waiting-host">
+        <div class="avatar" id="waiting-host-avatar">😎</div>
+        <div style="flex:1">
+          <div class="slot-label">Player X (Host)</div>
+          <div class="slot-name" id="waiting-host-name">You</div>
+        </div>
+        <span class="online-dot"></span>
+      </div>
+      <div class="waiting-player empty" id="waiting-guest">
+        <div class="avatar" style="background:var(--bg-card2)">👤</div>
+        <div style="flex:1">
+          <div class="slot-label">Player O (Guest)</div>
+          <div class="slot-name">Waiting for opponent…</div>
+        </div>
+        <div class="pulse-dot"></div>
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-dim mt-16">The match will start automatically when your friend joins.</p>
+    <button class="btn btn-danger mt-24" onclick="leaveRoom()">Leave Room</button>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screen-game" class="screen">
+    <div class="app-header">
+      <button class="back-btn" onclick="confirmLeaveGame()" aria-label="Leave">←</button>
+      <h2>Match</h2>
+      <div style="width:40px"></div>
+    </div>
+
+    <div class="players-bar mb-16">
+      <div class="player-chip" id="game-p1-chip">
+        <div class="avatar avatar-sm" id="game-p1-avatar">😎</div>
+        <div style="min-width:0">
+          <div class="p-name" id="game-p1-name">You</div>
+          <div class="p-sym" id="game-p1-sym">X</div>
+        </div>
+      </div>
+      <div class="vs-badge">VS</div>
+      <div class="player-chip" id="game-p2-chip">
+        <div class="avatar avatar-sm" id="game-p2-avatar">👤</div>
+        <div style="min-width:0">
+          <div class="p-name" id="game-p2-name">Opponent</div>
+          <div class="p-sym" id="game-p2-sym">O</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="turn-indicator mb-16" id="turn-indicator">Your Turn</div>
+
+    <div class="board-wrap">
+      <div class="board" id="game-board">
+        <!-- Cells generated by JS -->
+      </div>
+    </div>
+
+    <p class="text-center text-xs text-dim mt-24" id="game-status-text"></p>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screen-result" class="screen">
+    <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="result-icon" id="result-icon">🏆</div>
+      <div class="result-title" id="result-title">Victory!</div>
+      <div class="result-sub" id="result-sub">You won the match</div>
+
+      <div class="stats-row mb-24">
+        <div class="stat-box win"><div class="val" id="result-wins">0</div><div class="lbl">Wins</div></div>
+        <div class="stat-box loss"><div class="val" id="result-losses">0</div><div class="lbl">Losses</div></div>
+        <div class="stat-box draw"><div class="val" id="result-draws">0</div><div class="lbl">Draws</div></div>
+      </div>
+
+      <div class="btn-row mb-16">
+        <button class="btn btn-primary" id="btn-rematch" onclick="requestRematch()">Rematch</button>
+        <button class="btn btn-secondary" onclick="returnHome()">Home</button>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="shareResult()">📤 Share Result</button>
+      <p class="text-center text-xs text-dim mt-16" id="rematch-status"></p>
+    </div>
+  </section>
+
+  <!-- ============ HOW TO PLAY ============ -->
+  <section id="screen-howto" class="screen">
+    <div class="app-header">
+      <button class="back-btn" onclick="showScreen('screen-home')" aria-label="Back">←</button>
+      <h2>How to Play</h2>
+      <div style="width:40px"></div>
+    </div>
+    <div class="card">
+      <h3>📖 The Rules</h3>
+      <ol style="padding-left:18px; margin-top:12px; font-size:0.9rem; color:var(--text-dim); line-height:2.2;">
+        <li>Two players play on a <strong>3 × 3</strong> board.</li>
+        <li>One player uses <strong style="color:var(--x-color)">X</strong>, the other uses <strong style="color:var(--o-color)">O</strong>.</li>
+        <li>Players take turns selecting empty cells.</li>
+        <li>The first player to get <strong>three matching symbols</strong> in a row — horizontally, vertically, or diagonally — wins.</li>
+        <li>If all cells are filled without a winner, the game is a <strong>draw</strong>.</li>
+      </ol>
+    </div>
+    <div class="card mt-16">
+      <h3>💡 Tips</h3>
+      <ul style="padding-left:18px; margin-top:12px; font-size:0.9rem; color:var(--text-dim); line-height:2;">
+        <li>Player X always goes first.</li>
+        <li>Take the center if you can — it's the strongest square.</li>
+        <li>Watch for forks (two winning threats at once).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="screen-settings" class="screen">
+    <div class="app-header">
+      <button class="back-btn" onclick="showScreen('screen-home')" aria-label="Back">←</button>
+      <h2>Settings</h2>
+      <div style="width:40px"></div>
+    </div>
+
+    <div class="card mb-16">
+      <h3>Profile</h3>
+      <div class="row gap-12 mt-16">
+        <div class="avatar avatar-lg" id="settings-avatar">😎</div>
+        <div style="flex:1">
+          <label class="text-xs text-dim">Nickname</label>
+          <input type="text" class="input mt-8" id="settings-nickname" maxlength="18" placeholder="Your nickname">
+        </div>
+      </div>
+      <div class="mt-16">
+        <label class="text-xs text-dim">Avatar</label>
+        <div class="avatar-picker mt-8" id="avatar-picker">
+          <!-- JS generated -->
+        </div>
+      </div>
+      <button class="btn btn-primary btn-sm mt-16" onclick="saveProfileSettings()">Save Profile</button>
+    </div>
+
+    <div class="card mb-16">
+      <h3>Preferences</h3>
+      <div class="setting-row">
+        <div><div class="setting-label">Sound Effects</div><div class="setting-desc">Play sounds for moves and results</div></div>
+        <div class="toggle" id="toggle-sound" onclick="togglePref('sound')"></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Music</div><div class="setting-desc">Background ambience</div></div>
+        <div class="toggle" id="toggle-music" onclick="togglePref('music')"></div>
+      </div>
+      <div class="setting-row">
+        <div><div class="setting-label">Reduce Animations</div><div class="setting-desc">Faster, simpler transitions</div></div>
+        <div class="toggle" id="toggle-reduce-motion" onclick="togglePref('reduceMotion')"></div>
+      </div>
+    </div>
+
+    <div class="card mb-16">
+      <h3>About</h3>
+      <p class="text-sm mt-8">Tic Tac Toe Online — a real-time multiplayer game built with vanilla JavaScript and Firebase.</p>
+      <p class="text-xs text-dim mt-8">Version 1.0.0 · Anonymous authentication · Realtime Database</p>
+      <button class="btn btn-danger btn-sm mt-16" onclick="resetPreferences()">Reset Local Preferences</button>
+    </div>
+  </section>
+
+  <!-- ============ LEADERBOARD ============ -->
+  <section id="screen-leaderboard" class="screen">
+    <div class="app-header">
+      <button class="back-btn" onclick="showScreen('screen-home')" aria-label="Back">←</button>
+      <h2>Leaderboard</h2>
+      <div style="width:40px"></div>
+    </div>
+    <div id="leaderboard-list">
+      <div class="spinner"></div>
+    </div>
+  </section>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+</div>
+
+<script type="module">
+/* ============================================================
+   FIREBASE CONFIGURATION — PASTE YOUR CONFIG HERE
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  databaseURL: "YOUR_DATABASE_URL",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+/* ============================================================
+   IMPORTS
+   ============================================================ */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, signInAnonymously, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getDatabase, ref, set, get, update, onValue, runTransaction,
+  onDisconnect, serverTimestamp, remove, off, query, orderByChild,
+  limitToLast
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/* ============================================================
+   GLOBAL STATE
+   ============================================================ */
+let app = null;
+let auth = null;
+let db = null;
+let currentUser = null;
+let playerProfile = null;
+let currentRoomCode = null;
+let currentRoom = null;
+let roomUnsubscribe = null;
+let presenceUnsubscribe = null;
+let opponentPresenceUnsubscribe = null;
+let matchmakingUnsubscribe = null;
+let matchmakingTimeout = null;
+let isHost = false;
+let mySymbol = 'X';
+let gameId = null;
+let statsUpdatedForGame = null;
+let soundEnabled = true;
+let musicEnabled = false;
+let reduceMotion = false;
+let initializing = false;
+let authReady = false;
+
+const AVATARS = ['😎','🦊','🐼','🐸','🚀','🔥','💎','🌟','🎮','🧠','🐯','🦄'];
+const WIN_COMBOS = [
+  [0,1,2],[3,4,5],[6,7,8], // rows
+  [0,3,6],[1,4,7],[2,5,8], // cols
+  [0,4,8],[2,4,6]          // diagonals
+];
+
+/* ============================================================
+   DOM HELPERS
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+const $$ = (sel) => document.querySelectorAll(sel);
+
+function showScreen(id) {
+  $$('.screen').forEach(s => s.classList.remove('active'));
+  const el = $(id);
+  if (el) el.classList.add('active');
+}
+
+function toast(msg, type = 'info', duration = 3000) {
+  const container = $('toast-container');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(8px)';
+    el.style.transition = 'all 0.25s';
+    setTimeout(() => el.remove(), 300);
+  }, duration);
+}
+
+function setLoading(button, loading) {
+  if (!button) return;
+  button.disabled = loading;
+  if (loading) {
+    button.dataset.originalText = button.textContent;
+    button.textContent = 'Please wait…';
+  } else if (button.dataset.originalText) {
+    button.textContent = button.dataset.originalText;
+    delete button.dataset.originalText;
+  }
+}
+
+function playSound(type) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    gain.gain.value = 0.08;
+    if (type === 'move') {
+      osc.frequency.value = 440;
+      osc.type = 'sine';
+    } else if (type === 'win') {
+      osc.frequency.value = 660;
+      osc.type = 'triangle';
+    } else if (type === 'lose') {
+      osc.frequency.value = 220;
+      osc.type = 'sawtooth';
+    } else if (type === 'draw') {
+      osc.frequency.value = 330;
+      osc.type = 'sine';
+    }
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+    osc.stop(ctx.currentTime + 0.3);
+  } catch (e) { /* audio not supported */ }
+}
+
+/* ============================================================
+   FIREBASE INIT
+   ============================================================ */
+function isConfigValid() {
+  return firebaseConfig.apiKey &&
+    !firebaseConfig.apiKey.includes('YOUR_') &&
+    firebaseConfig.databaseURL &&
+    !firebaseConfig.databaseURL.includes('YOUR_');
+}
+
+async function initFirebase() {
+  if (initializing) return;
+  initializing = true;
+
+  if (!isConfigValid()) {
+    showScreen('screen-setup');
+    $('splash-status').textContent = 'Configuration required';
+    $('splash-spinner').style.display = 'none';
+    initializing = false;
+    return;
+  }
+
+  try {
+    app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getDatabase(app);
+
+    // Load preferences
+    loadPreferences();
+
+    // Sign in anonymously
+    const cred = await signInAnonymously(auth);
+    currentUser = cred.user;
+    authReady = true;
+
+    // Load or create profile
+    await loadOrCreateProfile();
+
+    // Check for an active room to restore
+    await tryRestoreActiveRoom();
+
+    // If no active room, go home
+    if (!currentRoomCode) {
+      showScreen('screen-home');
+      updateHomeUI();
+    }
+  } catch (err) {
+    console.error('Firebase init error:', err);
+    $('splash-status').textContent = 'Connection failed. Retrying…';
+    $('splash-spinner').style.display = 'none';
+    toast('Firebase initialization failed: ' + err.message, 'error', 6000);
+    // Show setup screen with error
+    showScreen('screen-setup');
+    const box = document.querySelector('#screen-setup .setup-box');
+    if (box) {
+      const errEl = document.createElement('div');
+      errEl.className = 'mt-16';
+      errEl.style.color = 'var(--danger)';
+      errEl.style.fontSize = '0.85rem';
+      errEl.textContent = 'Error: ' + err.message;
+      box.prepend(errEl);
+    }
+  } finally {
+    initializing = false;
+  }
+}
+
+async function loadOrCreateProfile() {
+  if (!currentUser) return;
+  const uid = currentUser.uid;
+  const playerRef = ref(db, 'players/' + uid);
+  const snap = await get(playerRef);
+  if (snap.exists()) {
+    playerProfile = snap.val();
+  } else {
+    // Create new profile
+    const nickname = 'Player' + Math.floor(1000 + Math.random() * 9000);
+    const avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
+    const profile = {
+      nickname,
+      avatar,
+      totalWins: 0,
+      totalLosses: 0,
+      totalDraws: 0,
+      gamesPlayed: 0,
+      lastGameId: null,
+      createdAt: Date.now()
+    };
+    await set(playerRef, profile);
+    playerProfile = profile;
+  }
+  // Ensure defaults
+  if (playerProfile.totalWins === undefined) playerProfile.totalWins = 0;
+  if (playerProfile.totalLosses === undefined) playerProfile.totalLosses = 0;
+  if (playerProfile.totalDraws === undefined) playerProfile.totalDraws = 0;
+  if (playerProfile.gamesPlayed === undefined) playerProfile.gamesPlayed = 0;
+  if (!playerProfile.nickname) playerProfile.nickname = 'Player' + uid.slice(0,4);
+  if (!playerProfile.avatar) playerProfile.avatar = '😎';
+}
+
+/* ============================================================
+   PREFERENCES (local only — not multiplayer state)
+   ============================================================ */
+function loadPreferences() {
+  try {
+    const prefs = JSON.parse(localStorage.getItem('ttt_prefs') || '{}');
+    soundEnabled = prefs.sound !== false;
+    musicEnabled = prefs.music === true;
+    reduceMotion = prefs.reduceMotion === true;
+    if (reduceMotion) document.documentElement.style.setProperty('--reduce-motion', '1');
+  } catch (e) { /* ignore */ }
+}
+
+function savePreferences() {
+  try {
+    localStorage.setItem('ttt_prefs', JSON.stringify({
+      sound: soundEnabled, music: musicEnabled, reduceMotion
+    }));
+  } catch (e) { /* ignore */ }
+}
+
+function togglePref(key) {
+  if (key === 'sound') soundEnabled = !soundEnabled;
+  if (key === 'music') musicEnabled = !musicEnabled;
+  if (key === 'reduceMotion') {
+    reduceMotion = !reduceMotion;
+    document.documentElement.style.setProperty('--reduce-motion', reduceMotion ? '1' : '0');
+  }
+  savePreferences();
+  updateSettingsUI();
+}
+
+/* ============================================================
+   HOME UI
+   ============================================================ */
+function updateHomeUI() {
+  if (!playerProfile) return;
+  $('home-avatar').textContent = playerProfile.avatar || '😎';
+  $('home-nickname').textContent = playerProfile.nickname || 'Player';
+  $('stat-wins').textContent = playerProfile.totalWins || 0;
+  $('stat-losses').textContent = playerProfile.totalLosses || 0;
+  $('stat-draws').textContent = playerProfile.totalDraws || 0;
+}
+
+/* ============================================================
+   ROOM CODE GENERATION & CREATION
+   ============================================================ */
+function generateRoomCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 6; i++) {
+    code += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return code;
+}
+
+async function createRoom() {
+  let attempts = 0;
+  while (attempts < 10) {
+    attempts++;
+    const code = generateRoomCode();
+    const roomRef = ref(db, 'rooms/' + code);
+    const newRoom = {
+      hostId: currentUser.uid,
+      guestId: null,
+      status: 'waiting',
+      board: Array(9).fill(''),
+      currentTurn: 'X',
+      winner: null,
+      winningCombination: null,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      gameId: 'g_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+      rematchRequests: { host: false, guest: false },
+      hostName: playerProfile.nickname,
+      hostAvatar: playerProfile.avatar,
+      guestName: null,
+      guestAvatar: null
+    };
+    const result = await runTransaction(roomRef, (current) => {
+      if (current === null) return newRoom;
+      return; // abort — code collision
+    });
+    if (result.committed) {
+      return code;
+    }
+  }
+  throw new Error('Could not generate a unique room code. Please try again.');
+}
+
+/* ============================================================
+   MATCHMAKING
+   ============================================================ */
+async function handlePlayOnline() {
+  const btn = document.querySelector('#screen-home .menu-btn');
+  if (!authReady || !currentUser) {
+    toast('Not authenticated. Please wait.', 'error');
+    return;
+  }
+  showScreen('screen-online');
+  $('matchmaking-title').textContent = 'Finding an opponent…';
+  $('matchmaking-sub').textContent = 'Searching for players';
+  $('matchmaking-queue-info').textContent = '';
+  $('screen-online').querySelector('.spinner').style.display = 'block';
+
+  // Clear any stale matchmaking entry for this user
+  await removeUserMatchmakingEntries();
+
+  // Try to find an existing waiting room
+  try {
+    const snap = await get(ref(db, 'matchmaking'));
+    const entries = snap.val() || {};
+    const candidates = Object.entries(entries).filter(([id, e]) =>
+      e.status === 'waiting' && e.uid !== currentUser.uid && e.roomCode
+    );
+    if (candidates.length > 0) {
+      // Try to claim the first candidate
+      for (const [id, entry] of candidates) {
+        const claimResult = await runTransaction(ref(db, 'matchmaking/' + id), (cur) => {
+          if (!cur) return;
+          if (cur.status !== 'waiting') return;
+          if (cur.uid === currentUser.uid) return;
+          return { ...cur, status: 'matched', guestId: currentUser.uid, matchedAt: Date.now() };
+        });
+        if (claimResult.committed) {
+          // Join the room
+          const joined = await joinRoomAsGuest(entry.roomCode);
+          if (joined) {
+            remove(ref(db, 'matchmaking/' + id));
+            return;
+          }
+        }
+      }
+    }
+
+    // No candidate — create a room and advertise in matchmaking
+    const code = await createRoom();
+    const matchmakingRef = ref(db, 'matchmaking/' + code);
+    await set(matchmakingRef, {
+      uid: currentUser.uid,
+      roomCode: code,
+      status: 'waiting',
+      createdAt: Date.now()
+    });
+
+    // Listen for a guest joining
+    setupMatchmakingListener(code, matchmakingRef);
+    $('matchmaking-queue-info').textContent = 'Room code: ' + code + ' — waiting for a player…';
+
+  } catch (err) {
+    console.error('Matchmaking error:', err);
+    toast('Matchmaking failed: ' + err.message, 'error');
+    showScreen('screen-home');
+  }
+}
+
+async function removeUserMatchmakingEntries() {
+  try {
+    const snap = await get(ref(db, 'matchmaking'));
+    const entries = snap.val() || {};
+    for (const [id, e] of Object.entries(entries)) {
+      if (e.uid === currentUser.uid) {
+        await remove(ref(db, 'matchmaking/' + id));
+      }
+    }
+  } catch (e) { /* ignore */ }
+}
+
+function setupMatchmakingListener(code, matchmakingRef) {
+  if (matchmakingUnsubscribe) matchmakingUnsubscribe();
+  matchmakingUnsubscribe = onValue(matchmakingRef, (snap) => {
+    const data = snap.val();
+    if (!data) return;
+    if (data.status === 'matched' && data.guestId && data.guestId !== currentUser.uid) {
+      // Guest has joined
+      if (matchmakingUnsubscribe) { matchmakingUnsubscribe(); matchmakingUnsubscribe = null; }
+      remove(matchmakingRef).catch(() => {});
+      enterRoomAsHost(code);
+    }
+  });
+
+  // Timeout after 2 minutes
+  if (matchmakingTimeout) clearTimeout(matchmakingTimeout);
+  matchmakingTimeout = setTimeout(() => {
+    if (matchmakingUnsubscribe) {
+      cancelMatchmaking(true);
+    }
+  }, 120000);
+}
+
+async function cancelMatchmaking(silent = false) {
+  if (matchmakingUnsubscribe) { matchmakingUnsubscribe(); matchmakingUnsubscribe = null; }
+  if (matchmakingTimeout) { clearTimeout(matchmakingTimeout); matchmakingTimeout = null; }
+  if (silent) toast('Matchmaking timed out. Please try again.', 'error');
+  await removeUserMatchmakingEntries();
+  showScreen('screen-home');
+}
+
+/* ============================================================
+   FRIEND ROOM: CREATE / JOIN
+   ============================================================ */
+async function handleCreateRoom() {
+  const btn = $('btn-create-room');
+  setLoading(btn, true);
+  try {
+    const code = await createRoom();
+    isHost = true;
+    mySymbol = 'X';
+    currentRoomCode = code;
+    await setActiveRoom(code);
+    showWaitingRoom(code, true);
+  } catch (err) {
+    console.error('Create room error:', err);
+    toast('Failed to create room: ' + err.message, 'error');
+  } finally {
+    setLoading(btn, false);
+  }
+}
+
+async function handleJoinRoom() {
+  const input = $('join-code-input');
+  const code = input.value.trim().toUpperCase();
+  const errEl = $('join-error');
+  errEl.textContent = '';
+
+  if (!/^[A-Z0-9]{6}$/.test(code)) {
+    errEl.textContent = 'Please enter a valid 6-character room code.';
+    return;
+  }
+
+  const btn = $('btn-join-room');
+  setLoading(btn, true);
+  try {
+    const roomRef = ref(db, 'rooms/' + code);
+    const snap = await get(roomRef);
+    if (!snap.exists()) {
+      errEl.textContent = 'Room not found. Check the code and try again.';
+      return;
+    }
+    const room = snap.val();
+    if (room.hostId === currentUser.uid) {
+      errEl.textContent = 'You cannot join your own room.';
+      return;
+    }
+    if (room.status === 'finished') {
+      errEl.textContent = 'This room has already finished its match.';
+      return;
+    }
+    if (room.guestId) {
+      errEl.textContent = 'This room is already full.';
+      return;
+    }
+    if (room.status !== 'waiting') {
+      errEl.textContent = 'This room is not accepting players right now.';
+      return;
+    }
+
+    const joined = await joinRoomAsGuest(code);
+    if (joined) {
+      showScreen('screen-waiting'); // will transition to game via listener
+      setupRoomListener(code);
+    } else {
+      errEl.textContent = 'Could not join. The room may have just filled up.';
+    }
+  } catch (err) {
+    console.error('Join error:', err);
+    errEl.textContent = 'Network error. Please try again.';
+  } finally {
+    setLoading(btn, false);
+  }
+}
+
+async function joinRoomAsGuest(code) {
+  const roomRef = ref(db, 'rooms/' + code);
+  const result = await runTransaction(roomRef, (room) => {
+    if (!room) return;
+    if (room.status !== 'waiting') return;
+    if (room.hostId === currentUser.uid) return;
+    if (room.guestId) return;
+    return {
+      ...room,
+      guestId: currentUser.uid,
+      guestName: playerProfile.nickname,
+      guestAvatar: playerProfile.avatar,
+      status: 'playing',
+      updatedAt: Date.now()
+    };
+  });
+  if (result.committed) {
+    isHost = false;
+    mySymbol = 'O';
+    currentRoomCode = code;
+    await setActiveRoom(code);
+    setupRoomListener(code);
+    return true;
+  }
+  return false;
+}
+
+async function enterRoomAsHost(code) {
+  isHost = true;
+  mySymbol = 'X';
+  currentRoomCode = code;
+  await setActiveRoom(code);
+  showScreen('screen-waiting');
+  setupRoomListener(code);
+}
+
+/* ============================================================
+   WAITING ROOM UI
+   ============================================================ */
+function showWaitingRoom(code, host) {
+  showScreen('screen-waiting');
+  $('waiting-code').textContent = code;
+
+  // Host info
+  $('waiting-host-avatar').textContent = playerProfile.avatar || '😎';
+  $('waiting-host-name').textContent = (playerProfile.nickname || 'You') + (host ? ' (You)' : '');
+
+  // Guest placeholder
+  $('waiting-guest').innerHTML = `
+    <div class="avatar" style="background:var(--bg-card2)">👤</div>
+    <div style="flex:1">
+      <div class="slot-label">Player O (Guest)</div>
+      <div class="slot-name">Waiting for opponent…</div>
+    </div>
+    <div class="pulse-dot"></div>`;
+
+  // Setup presence
+  setupPresence(code, currentUser.uid);
+
+  // If we're the guest, update the guest slot
+  if (!host) {
+    // This is handled by room listener
+  }
+}
+
+async function copyRoomCode() {
+  const code = $('waiting-code').textContent;
+  try {
+    await navigator.clipboard.writeText(code);
+    toast('Room code copied!', 'success');
+  } catch (e) {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = code;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    toast('Room code copied!', 'success');
+  }
+}
+
+async function shareRoom() {
+  const code = $('waiting-code').textContent;
+  const url = window.location.href.split('?')[0];
+  const text = `Join my Tic Tac Toe game! Room code: ${code}\n${url}`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'Tic Tac Toe Online', text, url });
+    } catch (e) { /* cancelled */ }
+  } else {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Invitation copied to clipboard!', 'success');
+    } catch (e) {
+      toast('Could not share. Code: ' + code, 'info');
+    }
+  }
+}
+
+/* ============================================================
+   ROOM LISTENER & GAME RENDERING
+   ============================================================ */
+function setupRoomListener(code) {
+  if (roomUnsubscribe) { roomUnsubscribe(); roomUnsubscribe = null; }
+
+  roomUnsubscribe = onValue(ref(db, 'rooms/' + code), (snap) => {
+    const room = snap.val();
+    if (!room) {
+      // Room was deleted
+      toast('The room was closed.', 'error');
+      cleanupRoom();
+      showScreen('screen-home');
+      return;
+    }
+    currentRoom = room;
+    currentRoomCode = code;
+    gameId = room.gameId;
+
+    // Determine my role and symbol
+    if (room.hostId === currentUser.uid) {
+      isHost = true;
+      mySymbol = 'X';
+    } else if (room.guestId === currentUser.uid) {
+      isHost = false;
+      mySymbol = 'O';
+    } else {
+      // Spectator or removed — shouldn't happen
+      toast('You are no longer part of this room.', 'error');
+      cleanupRoom();
+      showScreen('screen-home');
+      return;
+    }
+
+    if (room.status === 'waiting') {
+      showWaitingRoomUI(room);
+    } else if (room.status === 'playing' || room.status === 'finished') {
+      renderGameScreen(room);
+    }
+  });
+}
+
+function showWaitingRoomUI(room) {
+  showScreen('screen-waiting');
+  $('waiting-code').textContent = currentRoomCode;
+
+  const hostIsMe = room.hostId === currentUser.uid;
+  const guestIsMe = room.guestId === currentUser.uid;
+
+  // Host slot
+  $('waiting-host-avatar').textContent = room.hostAvatar || '😎';
+  $('waiting-host-name').textContent = (room.hostName || 'Host') + (hostIsMe ? ' (You)' : '');
+
+  // Guest slot
+  if (room.guestId) {
+    $('waiting-guest').classList.remove('empty');
+    $('waiting-guest').innerHTML = `
+      <div class="avatar">${room.guestAvatar || '👤'}</div>
+      <div style="flex:1">
+        <div class="slot-label">Player O (Guest)</div>
+        <div class="slot-name">${room.guestName || 'Guest'}${guestIsMe ? ' (You)' : ''}</div>
+      </div>
+      <span class="online-dot"></span>`;
+  } else {
+    $('waiting-guest').classList.add('empty');
+    $('waiting-guest').innerHTML = `
+      <div class="avatar" style="background:var(--bg-card2)">👤</div>
+      <div style="flex:1">
+        <div class="slot-label">Player O (Guest)</div>
+        <div class="slot-name">Waiting for opponent…</div>
+      </div>
+      <div class="pulse-dot"></div>`;
+  }
+
+  // Setup presence for me
+  setupPresence(currentRoomCode, currentUser.uid);
+
+  // Setup opponent presence listener if opponent exists
+  const opponentId = isHost ? room.guestId : room.hostId;
+  if (opponentId) {
+    listenOpponentPresence(currentRoomCode, opponentId);
+  }
+}
+
+function renderGameScreen(room) {
+  showScreen('screen-game');
+
+  // Player chips
+  const hostIsMe = room.hostId === currentUser.uid;
+  const p1 = hostIsMe
+    ? { name: room.hostName, avatar: room.hostAvatar, sym: 'X', isMe: true }
+    : { name: room.hostName, avatar: room.hostAvatar, sym: 'X', isMe: false };
+  const p2 = hostIsMe
+    ? { name: room.guestName, avatar: room.guestAvatar, sym: 'O', isMe: false }
+    : { name: room.guestName, avatar: room.guestAvatar, sym: 'O', isMe: true };
+
+  $('game-p1-avatar').textContent = p1.avatar || '😎';
+  $('game-p1-name').textContent = p1.name || 'Host';
+  $('game-p1-sym').textContent = 'X';
+
+  $('game-p2-avatar').textContent = p2.avatar || '👤';
+  $('game-p2-name').textContent = p2.name || 'Guest';
+  $('game-p2-sym').textContent = 'O';
+
+  // Highlight active player
+  const activeSym = room.currentTurn;
+  $('game-p1-chip').classList.toggle('active', activeSym === 'X');
+  $('game-p2-chip').classList.toggle('active', activeSym === 'O');
+
+  // Turn indicator
+  const turnEl = $('turn-indicator');
+  if (room.status === 'finished') {
+    turnEl.textContent = 'Match finished';
+    turnEl.className = 'turn-indicator';
+  } else if (room.currentTurn === mySymbol) {
+    turnEl.textContent = 'Your Turn';
+    turnEl.className = 'turn-indicator my-turn';
+  } else if (room.currentTurn) {
+    turnEl.textContent = "Opponent's Turn";
+    turnEl.className = 'turn-indicator opp-turn';
+  } else {
+    turnEl.textContent = 'Waiting…';
+    turnEl.className = 'turn-indicator waiting';
+  }
+
+  // Board
+  renderBoard(room.board, room.winningCombination);
+
+  // If game finished, show result after a short delay
+  if (room.status === 'finished') {
+    handleGameFinished(room);
+  }
+
+  // Setup presence
+  setupPresence(currentRoomCode, currentUser.uid);
+  const opponentId = isHost ? room.guestId : room.hostId;
+  if (opponentId) listenOpponentPresence(currentRoomCode, opponentId);
+}
+
+function renderBoard(board, winningCombination) {
+  const boardEl = $('game-board');
+  boardEl.innerHTML = '';
+  board.forEach((val, i) => {
+    const cell = document.createElement('button');
+    cell.className = 'cell';
+    cell.dataset.index = i;
+    cell.type = 'button';
+    cell.setAttribute('aria-label', 'Cell ' + (i + 1));
+    if (val) {
+      cell.textContent = val;
+      cell.classList.add('taken', val === 'X' ? 'x' : 'o');
+    }
+    if (winningCombination && winningCombination.includes(i)) {
+      cell.classList.add('win');
+    }
+    cell.addEventListener('click', () => submitMove(i));
+    boardEl.appendChild(cell);
+  });
+}
+
+/* ============================================================
+   MOVE SUBMISSION (TRANSACTION)
+   ============================================================ */
+async function submitMove(index) {
+  if (!currentRoom || currentRoom.status !== 'playing') return;
+  if (currentRoom.currentTurn !== mySymbol) {
+    toast("It's not your turn.", 'error');
+    return;
+  }
+  if (currentRoom.board[index] !== '') return;
+
+  // Optimistically disable cell to prevent double taps
+  const cell = document.querySelector(`.cell[data-index="${index}"]`);
+  if (cell) cell.style.pointerEvents = 'none';
+
+  try {
+    const result = await runTransaction(ref(db, 'rooms/' + currentRoomCode), (room) => {
+      if (!room) return;
+      if (room.status !== 'playing') return;
+      if (room.currentTurn !== mySymbol) return;
+      if (room.board[index] !== '') return;
+
+      const newBoard = room.board.slice();
+      newBoard[index] = mySymbol;
+
+      const win = checkWinner(newBoard);
+      let status = 'playing';
+      let winner = null;
+      let winningCombination = null;
+      let currentTurn = mySymbol === 'X' ? 'O' : 'X';
+
+      if (win) {
+        status = 'finished';
+        winner = mySymbol;
+        winningCombination = win;
+        currentTurn = null;
+      } else if (newBoard.every(c => c !== '')) {
+        status = 'finished';
+        winner = 'draw';
+        currentTurn = null;
+      }
+
+      return {
+        ...room,
+        board: newBoard,
+        currentTurn,
+        winner,
+        winningCombination,
+        status,
+        updatedAt: Date.now()
+      };
+    });
+
+    if (result.committed) {
+      playSound('move');
+    } else {
+      // Transaction aborted — state changed
+      toast('Move rejected. The board may have changed.', 'error');
+    }
+  } catch (err) {
+    console.error('Move error:', err);
+    toast('Failed to submit move: ' + err.message, 'error');
+  }
+}
+
+function checkWinner(board) {
+  for (const combo of WIN_COMBOS) {
+    const [a, b, c] = combo;
+    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+      return combo;
+    }
+  }
+  return null;
+}
+
+/* ============================================================
+   GAME RESULT & STATS
+   ============================================================ */
+let resultShownForGame = null;
+
+async function handleGameFinished(room) {
+  if (resultShownForGame === room.gameId) return;
+  resultShownForGame = room.gameId;
+
+  // Determine result for me
+  let myResult;
+  if (room.winner === 'draw') {
+    myResult = 'draw';
+  } else if (room.winner === mySymbol) {
+    myResult = 'win';
+  } else {
+    myResult = 'loss';
+  }
+
+  // Update stats once
+  await updateStats(myResult, room.gameId);
+
+  // Show result screen after a brief delay so players see the final board
+  setTimeout(() => {
+    showResultScreen(myResult, room);
+  }, 900);
+}
+
+async function updateStats(result, gid) {
+  if (statsUpdatedForGame === gid) return;
+  statsUpdatedForGame = gid;
+
+  try {
+    const playerRef = ref(db, 'players/' + currentUser.uid);
+    await runTransaction(playerRef, (profile) => {
+      if (!profile) return;
+      if (profile.lastGameId === gid) return; // already counted
+      const wins = (profile.totalWins || 0) + (result === 'win' ? 1 : 0);
+      const losses = (profile.totalLosses || 0) + (result === 'loss' ? 1 : 0);
+      const draws = (profile.totalDraws || 0) + (result === 'draw' ? 1 : 0);
+      return {
+        ...profile,
+        totalWins: wins,
+        totalLosses: losses,
+        totalDraws: draws,
+        gamesPlayed: (profile.gamesPlayed || 0) + 1,
+        lastGameId: gid
+      };
+    });
+    // Refresh local profile
+    const snap = await get(playerRef);
+    if (snap.exists()) {
+      playerProfile = snap.val();
+      updateHomeUI();
+    }
+  } catch (err) {
+    console.error('Stats update error:', err);
+  }
+}
+
+function showResultScreen(result, room) {
+  showScreen('screen-result');
+
+  const iconEl = $('result-icon');
+  const titleEl = $('result-title');
+  const subEl = $('result-sub');
+
+  if (result === 'win') {
+    iconEl.textContent = '🏆';
+    iconEl.className = 'result-icon win';
+    titleEl.textContent = 'Victory!';
+    titleEl.style.color = 'var(--success)';
+    const oppName = isHost ? room.guestName : room.hostName;
+    subEl.textContent = `You defeated ${oppName || 'your opponent'}`;
+    playSound('win');
+  } else if (result === 'loss') {
+    iconEl.textContent = '😢';
+    iconEl.className = 'result-icon loss';
+    titleEl.textContent = 'Defeat';
+    titleEl.style.color = 'var(--danger)';
+    const oppName = isHost ? room.guestName : room.hostName;
+    subEl.textContent = `${oppName || 'Your opponent'} won this time`;
+    playSound('lose');
+  } else {
+    iconEl.textContent = '🤝';
+    iconEl.className = 'result-icon draw';
+    titleEl.textContent = 'Draw';
+    titleEl.style.color = 'var(--warning)';
+    subEl.textContent = 'Well played by both sides';
+    playSound('draw');
+  }
+
+  // Updated stats
+  $('result-wins').textContent = playerProfile.totalWins || 0;
+  $('result-losses').textContent = playerProfile.totalLosses || 0;
+  $('result-draws').textContent = playerProfile.totalDraws || 0;
+
+  // Rematch status
+  $('rematch-status').textContent = '';
+  $('btn-rematch').disabled = false;
+  $('btn-rematch').textContent = 'Rematch';
+}
+
+async function requestRematch() {
+  if (!currentRoom || currentRoom.status !== 'finished') return;
+  const btn = $('btn-rematch');
+  setLoading(btn, true);
+
+  try {
+    const role = isHost ? 'host' : 'guest';
+    await runTransaction(ref(db, 'rooms/' + currentRoomCode), (room) => {
+      if (!room) return;
+      if (room.status !== 'finished') return;
+      if (!room.rematchRequests) room.rematchRequests = { host: false, guest: false };
+      if (room.rematchRequests[role]) return; // already requested
+      const updated = {
+        ...room,
+        rematchRequests: { ...room.rematchRequests, [role]: true },
+        updatedAt: Date.now()
+      };
+      // If both requested, reset immediately
+      if (updated.rematchRequests.host && updated.rematchRequests.guest) {
+        updated.board = Array(9).fill('');
+        updated.currentTurn = 'X';
+        updated.winner = null;
+        updated.winningCombination = null;
+        updated.status = 'playing';
+        updated.gameId = 'g_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        updated.rematchRequests = { host: false, guest: false };
+        resultShownForGame = null;
+        statsUpdatedForGame = null;
+      }
+      return updated;
+    });
+    $('rematch-status').textContent = 'Rematch requested. Waiting for opponent…';
+    btn.disabled = true;
+  } catch (err) {
+    console.error('Rematch error:', err);
+    toast('Rematch request failed: ' + err.message, 'error');
+    setLoading(btn, false);
+  }
+}
+
+/* ============================================================
+   PRESENCE
+   ============================================================ */
+function setupPresence(code, uid) {
+  if (presenceUnsubscribe) { presenceUnsubscribe(); presenceUnsubscribe = null; }
+  const presRef = ref(db, `presence/${code}/${uid}`);
+  const connectedRef = ref(db, '.info/connected');
+
+  presenceUnsubscribe = onValue(connectedRef, (snap) => {
+    if (snap.val() === true) {
+      onDisconnect(presRef).set({
+        connected: false,
+        lastSeen: serverTimestamp()
+      });
+      set(presRef, {
+        connected: true,
+        lastSeen: serverTimestamp()
+      });
+    }
+  });
+}
+
+function listenOpponentPresence(code, opponentId) {
+  if (opponentPresenceUnsubscribe) { opponentPresenceUnsubscribe(); opponentPresenceUnsubscribe = null; }
+  opponentPresenceUnsubscribe = onValue(ref(db, `presence/${code}/${opponentId}`), (snap) => {
+    const val = snap.val();
+    const connected = val && val.connected;
+    const statusText = $('game-status-text');
+    if (statusText) {
+      if (connected === false) {
+        statusText.textContent = '⚠️ Opponent disconnected — waiting for reconnection…';
+        statusText.style.color = 'var(--warning)';
+      } else {
+        statusText.textContent = '';
+        statusText.style.color = '';
+      }
+    }
+  });
+}
+
+/* ============================================================
+   ACTIVE ROOM RESTORE
+   ============================================================ */
+async function setActiveRoom(code) {
+  try {
+    await set(ref(db, `players/${currentUser.uid}/activeRoom`), code);
+  } catch (e) { /* ignore */ }
+}
+
+async function clearActiveRoom() {
+  try {
+    await remove(ref(db, `players/${currentUser.uid}/activeRoom`));
+  } catch (e) { /* ignore */ }
+}
+
+async function tryRestoreActiveRoom() {
+  try {
+    const snap = await get(ref(db, `players/${currentUser.uid}/activeRoom`));
+    const code = snap.val();
+    if (!code) return;
+
+    const roomSnap = await get(ref(db, 'rooms/' + code));
+    if (!roomSnap.exists()) {
+      await clearActiveRoom();
+      return;
+    }
+    const room = roomSnap.val();
+    if (room.hostId !== currentUser.uid && room.guestId !== currentUser.uid) {
+      await clearActiveRoom();
+      return;
+    }
+    // Restore
+    currentRoomCode = code;
+    setupRoomListener(code);
+    toast('Restored your active match.', 'success');
+  } catch (err) {
+    console.error('Restore error:', err);
+  }
+}
+
+/* ============================================================
+   LEAVE / CLEANUP
+   ============================================================ */
+function cleanupRoom() {
+  if (roomUnsubscribe) { roomUnsubscribe(); roomUnsubscribe = null; }
+  if (presenceUnsubscribe) { presenceUnsubscribe(); presenceUnsubscribe = null; }
+  if (opponentPresenceUnsubscribe) { opponentPresenceUnsubscribe(); opponentPresenceUnsubscribe = null; }
+  if (matchmakingUnsubscribe) { matchmakingUnsubscribe(); matchmakingUnsubscribe = null; }
+  currentRoomCode = null;
+  currentRoom = null;
+  resultShownForGame = null;
+  statsUpdatedForGame = null;
+}
+
+async function leaveRoom() {
+  cleanupRoom();
+  await clearActiveRoom();
+  showScreen('screen-home');
+  updateHomeUI();
+}
+
+function confirmLeaveGame() {
+  if (confirm('Leave this match? The game will remain active if your opponent stays.')) {
+    leaveRoom();
+  }
+}
+
+function returnHome() {
+  cleanupRoom();
+  clearActiveRoom();
+  showScreen('screen-home');
+  updateHomeUI();
+}
+
+/* ============================================================
+   SETTINGS
+   ============================================================ */
+function updateSettingsUI() {
+  if (!playerProfile) return;
+  $('settings-avatar').textContent = playerProfile.avatar || '😎';
+  $('settings-nickname').value = playerProfile.nickname || '';
+
+  // Avatar picker
+  const picker = $('avatar-picker');
+  picker.innerHTML = '';
+  AVATARS.forEach(a => {
+    const el = document.createElement('div');
+    el.className = 'avatar-option' + (a === playerProfile.avatar ? ' selected' : '');
+    el.textContent = a;
+    el.onclick = () => {
+      playerProfile.avatar = a;
+      updateSettingsUI();
+    };
+    picker.appendChild(el);
+  });
+
+  // Toggles
+  $('toggle-sound').classList.toggle('on', soundEnabled);
+  $('toggle-music').classList.toggle('on', musicEnabled);
+  $('toggle-reduce-motion').classList.toggle('on', reduceMotion);
+}
+
+async function saveProfileSettings() {
+  const nickname = $('settings-nickname').value.trim();
+  if (!nickname || nickname.length < 2) {
+    toast('Nickname must be at least 2 characters.', 'error');
+    return;
+  }
+  try {
+    await update(ref(db, 'players/' + currentUser.uid), {
+      nickname,
+      avatar: playerProfile.avatar
+    });
+    playerProfile.nickname = nickname;
+    updateHomeUI();
+    toast('Profile saved!', 'success');
+  } catch (err) {
+    console.error('Save profile error:', err);
+    toast('Could not save profile: ' + err.message, 'error');
+  }
+}
+
+function resetPreferences() {
+  if (!confirm('Reset all local preferences?')) return;
+  soundEnabled = true;
+  musicEnabled = false;
+  reduceMotion = false;
+  savePreferences();
+  updateSettingsUI();
+  toast('Preferences reset.', 'success');
+}
+
+/* ============================================================
+   LEADERBOARD
+   ============================================================ */
+async function showLeaderboard() {
+  showScreen('screen-leaderboard');
+  const listEl = $('leaderboard-list');
+  listEl.innerHTML = '<div class="spinner"></div>';
+
+  try {
+    const snap = await get(ref(db, 'players'));
+    const players = snap.val() || {};
+    const sorted = Object.entries(players)
+      .map(([uid, p]) => ({ uid, ...p }))
+      .sort((a, b) => (b.totalWins || 0) - (a.totalWins || 0))
+      .slice(0, 20);
+
+    if (sorted.length === 0) {
+      listEl.innerHTML = '<p class="text-center text-dim mt-24">No players yet. Be the first!</p>';
+      return;
+    }
+
+    listEl.innerHTML = '';
+    sorted.forEach((p, i) => {
+      const row = document.createElement('div');
+      row.className = 'lb-row';
+      const rankClass = i === 0 ? 'top1' : i === 1 ? 'top2' : i === 2 ? 'top3' : '';
+      row.innerHTML = `
+        <div class="lb-rank ${rankClass}">#${i + 1}</div>
+        <div class="avatar avatar-sm">${p.avatar || '👤'}</div>
+        <div class="lb-info">
+          <div class="lb-name">${escapeHtml(p.nickname || 'Player')}</div>
+          <div class="lb-stats">${p.totalWins || 0}W · ${p.totalLosses || 0}L · ${p.totalDraws || 0}D</div>
+        </div>
+        <div class="lb-wins">${p.totalWins || 0}</div>`;
+      listEl.appendChild(row);
+    });
+  } catch (err) {
+    console.error('Leaderboard error:', err);
+    listEl.innerHTML = '<p class="text-center text-dim mt-24">Could not load leaderboard.</p>';
+  }
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+/* ============================================================
+   SHARE RESULT
+   ============================================================ */
+async function shareResult() {
+  if (!currentRoom) return;
+  const result = currentRoom.winner === 'draw' ? 'draw' : currentRoom.winner === mySymbol ? 'win' : 'loss';
+  const text = result === 'win'
+    ? 'I just won a game of Tic Tac Toe Online! 🏆'
+    : result === 'draw'
+    ? 'I just drew a game of Tic Tac Toe Online! 🤝'
+    : 'I just played a game of Tic Tac Toe Online! 🎮';
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Tic Tac Toe Online', text }); } catch (e) {}
+  } else {
+    try { await navigator.clipboard.writeText(text); toast('Result copied!', 'success'); } catch (e) {}
+  }
+}
+
+/* ============================================================
+   STARTUP
+   ============================================================ */
+window.showScreen = showScreen;
+window.handlePlayOnline = handlePlayOnline;
+window.cancelMatchmaking = cancelMatchmaking;
+window.handleCreateRoom = handleCreateRoom;
+window.handleJoinRoom = handleJoinRoom;
+window.copyRoomCode = copyRoomCode;
+window.shareRoom = shareRoom;
+window.leaveRoom = leaveRoom;
+window.confirmLeaveGame = confirmLeaveGame;
+window.requestRematch = requestRematch;
+window.returnHome = returnHome;
+window.shareResult = shareResult;
+window.showLeaderboard = showLeaderboard;
+window.togglePref = togglePref;
+window.saveProfileSettings = saveProfileSettings;
+window.resetPreferences = resetPreferences;
+
+// Start the app
+initFirebase();
+
+// Handle back button on Android (optional)
+window.addEventListener('popstate', () => {
+  // Simple back navigation
+});
+</script>
+</body>
+  </html>
