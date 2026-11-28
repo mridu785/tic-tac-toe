@@ -55,7 +55,6 @@
   .screen.active { display: flex; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Typography */
   h1, h2, h3 { font-weight: 700; line-height: 1.2; }
   h1 { font-size: 1.75rem; }
   h2 { font-size: 1.35rem; }
@@ -67,7 +66,6 @@
   .text-xs { font-size: 0.75rem; }
   .fw-bold { font-weight: 700; }
 
-  /* Cards */
   .card {
     background: var(--bg-card);
     border-radius: var(--radius);
@@ -76,7 +74,6 @@
   }
   .card-sm { padding: 14px 16px; border-radius: var(--radius-sm); }
 
-  /* Buttons */
   .btn {
     display: flex;
     align-items: center;
@@ -111,7 +108,6 @@
   .btn-row { display: flex; gap: 10px; }
   .btn-row .btn { flex: 1; }
 
-  /* Inputs */
   .input {
     width: 100%;
     padding: 14px 16px;
@@ -134,7 +130,6 @@
     text-transform: uppercase;
   }
 
-  /* Header */
   .app-header {
     display: flex;
     align-items: center;
@@ -155,7 +150,6 @@
   .app-header .back-btn:active { background: var(--bg-card2); }
   .app-header h2 { flex: 1; text-align: center; margin-right: 40px; }
 
-  /* Avatar */
   .avatar {
     width: 48px; height: 48px;
     border-radius: 50%;
@@ -170,7 +164,6 @@
   .avatar-lg { width: 72px; height: 72px; font-size: 2rem; }
   .avatar-sm { width: 36px; height: 36px; font-size: 1rem; }
 
-  /* Online dot */
   .online-dot {
     width: 8px; height: 8px;
     border-radius: 50%;
@@ -180,7 +173,6 @@
   }
   .online-dot.offline { background: var(--danger); }
 
-  /* Toast */
   #toast-container {
     position: fixed;
     bottom: 24px;
@@ -210,7 +202,6 @@
   .toast.success { border-left-color: var(--success); }
   @keyframes toastIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Splash */
   #screen-splash {
     justify-content: center;
     align-items: center;
@@ -241,7 +232,6 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Home profile */
   .profile-card {
     display: flex;
     align-items: center;
@@ -256,7 +246,6 @@
   .profile-info .name { font-size: 1.15rem; font-weight: 700; margin-bottom: 2px; }
   .profile-info .status { font-size: 0.8rem; color: var(--text-dim); display: flex; align-items: center; }
 
-  /* Stats */
   .stats-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -275,7 +264,6 @@
   .stat-box.loss .val { color: var(--danger); }
   .stat-box.draw .val { color: var(--warning); }
 
-  /* Home menu */
   .home-menu { display: flex; flex-direction: column; gap: 12px; flex: 1; }
   .menu-btn {
     display: flex;
@@ -311,7 +299,6 @@
   .menu-btn .menu-text .sub { font-size: 0.78rem; color: var(--text-dim); margin-top: 2px; }
   .menu-btn .chev { color: var(--text-dim); font-size: 1.1rem; }
 
-  /* Board */
   .board-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; }
   .players-bar {
     display: flex;
@@ -385,7 +372,6 @@
   .turn-indicator.opp-turn { background: var(--bg-card); color: var(--text-dim); }
   .turn-indicator.waiting { background: rgba(243,156,18,0.1); color: var(--warning); }
 
-  /* Waiting room */
   .waiting-code {
     font-size: 2.2rem;
     font-weight: 800;
@@ -414,7 +400,6 @@
   .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulseDot 1.2s ease-in-out infinite; }
   @keyframes pulseDot { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
 
-  /* Result */
   .result-icon {
     width: 100px; height: 100px;
     border-radius: 50%;
@@ -432,7 +417,6 @@
   .result-title { font-size: 1.6rem; font-weight: 800; text-align: center; margin-bottom: 6px; }
   .result-sub { text-align: center; color: var(--text-dim); margin-bottom: 24px; }
 
-  /* Setup screen */
   .setup-box {
     background: var(--bg-card);
     border-radius: var(--radius);
@@ -457,7 +441,6 @@
     margin-top: 10px;
   }
 
-  /* Leaderboard */
   .lb-row {
     display: flex;
     align-items: center;
@@ -476,7 +459,6 @@
   .lb-info .lb-stats { font-size: 0.72rem; color: var(--text-dim); }
   .lb-wins { font-weight: 800; color: var(--success); font-size: 1rem; }
 
-  /* Settings */
   .setting-row {
     display: flex;
     align-items: center;
@@ -524,7 +506,6 @@
   }
   .avatar-option.selected { border-color: var(--accent); }
 
-  /* Misc */
   .mt-8 { margin-top: 8px; }
   .mt-16 { margin-top: 16px; }
   .mt-24 { margin-top: 24px; }
@@ -547,7 +528,6 @@
 <body>
 <div id="app">
 
-  <!-- ============ SPLASH ============ -->
   <section id="screen-splash" class="screen active">
     <div class="logo-mark">#</div>
     <h1>Tic Tac Toe Online</h1>
@@ -556,7 +536,6 @@
     <p class="text-xs text-dim mt-16" id="splash-status">Connecting to game servers…</p>
   </section>
 
-  <!-- ============ SETUP (missing Firebase config) ============ -->
   <section id="screen-setup" class="screen">
     <div class="app-header">
       <div style="width:40px"></div>
@@ -564,35 +543,20 @@
       <div style="width:40px"></div>
     </div>
     <div class="setup-box">
-      <h3>⚠️ Firebase Configuration Missing</h3>
-      <p class="mt-8 text-sm">This game requires a Firebase project to enable online multiplayer. Follow the steps below and paste your config into the <code>firebaseConfig</code> object inside the HTML file.</p>
+      <h3>⚠️ Firebase Setup Issue</h3>
+      <p class="mt-8 text-sm">The game could not initialize Firebase. Please verify the following:</p>
       <div class="mt-16">
-        <p class="fw-bold text-sm">Quick steps:</p>
-        <ol style="padding-left:18px; margin-top:8px; font-size:0.85rem; color:var(--text-dim); line-height:2;">
-          <li>Create a project at <code>console.firebase.google.com</code></li>
-          <li>Enable <strong>Anonymous Authentication</strong></li>
-          <li>Create a <strong>Realtime Database</strong></li>
-          <li>Set database rules (see setup guide below)</li>
-          <li>Copy your web app config into <code>firebaseConfig</code></li>
+        <ol style="padding-left:18px; font-size:0.85rem; color:var(--text-dim); line-height:2;">
+          <li>Enable <strong>Anonymous Authentication</strong> in Firebase Console → Authentication → Sign-in method</li>
+          <li>Create a <strong>Realtime Database</strong> (not Firestore) and copy its URL into the <code>databaseURL</code> field in <code>firebaseConfig</code></li>
+          <li>Set the security rules (see setup guide)</li>
+          <li>Add your domain to Authentication → Settings → Authorized domains</li>
         </ol>
       </div>
-      <div class="mt-16">
-        <p class="fw-bold text-sm">Where to paste config:</p>
-        <pre>const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  databaseURL: "YOUR_DATABASE_URL",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};</pre>
-      </div>
-      <p class="text-xs text-dim mt-16">After updating the file, reload this page. For full setup instructions including security rules and GitHub Pages deployment, see the setup guide provided with this file.</p>
+      <p class="text-xs text-dim mt-16">After fixing, reload this page.</p>
     </div>
   </section>
 
-  <!-- ============ HOME ============ -->
   <section id="screen-home" class="screen">
     <div class="app-header">
       <div style="width:40px"></div>
@@ -643,7 +607,6 @@
     </div>
   </section>
 
-  <!-- ============ ONLINE MATCHMAKING ============ -->
   <section id="screen-online" class="screen">
     <div class="app-header">
       <button class="back-btn" onclick="cancelMatchmaking()" aria-label="Back">←</button>
@@ -660,7 +623,6 @@
     <button class="btn btn-danger mt-24" onclick="cancelMatchmaking()">Cancel Matchmaking</button>
   </section>
 
-  <!-- ============ FRIEND (Create / Join) ============ -->
   <section id="screen-friend" class="screen">
     <div class="app-header">
       <button class="back-btn" onclick="showScreen('screen-home')" aria-label="Back">←</button>
@@ -683,7 +645,6 @@
     </div>
   </section>
 
-  <!-- ============ WAITING ROOM ============ -->
   <section id="screen-waiting" class="screen">
     <div class="app-header">
       <button class="back-btn" onclick="leaveRoom()" aria-label="Leave">←</button>
@@ -723,7 +684,6 @@
     <button class="btn btn-danger mt-24" onclick="leaveRoom()">Leave Room</button>
   </section>
 
-  <!-- ============ GAME ============ -->
   <section id="screen-game" class="screen">
     <div class="app-header">
       <button class="back-btn" onclick="confirmLeaveGame()" aria-label="Leave">←</button>
@@ -752,15 +712,12 @@
     <div class="turn-indicator mb-16" id="turn-indicator">Your Turn</div>
 
     <div class="board-wrap">
-      <div class="board" id="game-board">
-        <!-- Cells generated by JS -->
-      </div>
+      <div class="board" id="game-board"></div>
     </div>
 
     <p class="text-center text-xs text-dim mt-24" id="game-status-text"></p>
   </section>
 
-  <!-- ============ RESULT ============ -->
   <section id="screen-result" class="screen">
     <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
       <div class="result-icon" id="result-icon">🏆</div>
@@ -782,7 +739,6 @@
     </div>
   </section>
 
-  <!-- ============ HOW TO PLAY ============ -->
   <section id="screen-howto" class="screen">
     <div class="app-header">
       <button class="back-btn" onclick="showScreen('screen-home')" aria-label="Back">←</button>
@@ -809,7 +765,6 @@
     </div>
   </section>
 
-  <!-- ============ SETTINGS ============ -->
   <section id="screen-settings" class="screen">
     <div class="app-header">
       <button class="back-btn" onclick="showScreen('screen-home')" aria-label="Back">←</button>
@@ -828,9 +783,7 @@
       </div>
       <div class="mt-16">
         <label class="text-xs text-dim">Avatar</label>
-        <div class="avatar-picker mt-8" id="avatar-picker">
-          <!-- JS generated -->
-        </div>
+        <div class="avatar-picker mt-8" id="avatar-picker"></div>
       </div>
       <button class="btn btn-primary btn-sm mt-16" onclick="saveProfileSettings()">Save Profile</button>
     </div>
@@ -853,13 +806,12 @@
 
     <div class="card mb-16">
       <h3>About</h3>
-      <p class="text-sm mt-8">Tic Tac Toe Online — a real-time multiplayer game built with vanilla JavaScript and Firebase.</p>
-      <p class="text-xs text-dim mt-8">Version 1.0.0 · Anonymous authentication · Realtime Database</p>
+      <p class="text-sm mt-8">Tic Tac Toe Online — real-time multiplayer built with vanilla JS and Firebase.</p>
+      <p class="text-xs text-dim mt-8">Version 1.0.0 · Anonymous auth · Realtime Database</p>
       <button class="btn btn-danger btn-sm mt-16" onclick="resetPreferences()">Reset Local Preferences</button>
     </div>
   </section>
 
-  <!-- ============ LEADERBOARD ============ -->
   <section id="screen-leaderboard" class="screen">
     <div class="app-header">
       <button class="back-btn" onclick="showScreen('screen-home')" aria-label="Back">←</button>
@@ -871,17 +823,24 @@
     </div>
   </section>
 
-  <!-- Toast container -->
   <div id="toast-container"></div>
 </div>
 
 <script type="module">
 /* ============================================================
-   FIREBASE CONFIGURATION — PASTE YOUR CONFIG HERE
+   FIREBASE CONFIGURATION
+   ------------------------------------------------------------
+   Your project: tic-tac-toe-2cd17
+   NOTE: The `databaseURL` was not present in the config you sent.
+   I've inferred the standard default URL. If your Realtime
+   Database uses a regional URL (e.g. ...asia-southeast1.firebasedatabase.app),
+   copy the exact URL from Firebase Console → Realtime Database
+   and replace it below.
    ============================================================ */
 const firebaseConfig = {
   apiKey: "AIzaSyBmoCnjwPEx2IIf_Y7mBzeBzcfMU3yfX6M",
   authDomain: "tic-tac-toe-2cd17.firebaseapp.com",
+  databaseURL: "https://tic-tac-toe-2cd17-default-rtdb.firebaseio.com",
   projectId: "tic-tac-toe-2cd17",
   storageBucket: "tic-tac-toe-2cd17.firebasestorage.app",
   messagingSenderId: "965056138093",
@@ -893,12 +852,11 @@ const firebaseConfig = {
    ============================================================ */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getAuth, signInAnonymously, onAuthStateChanged
+  getAuth, signInAnonymously
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   getDatabase, ref, set, get, update, onValue, runTransaction,
-  onDisconnect, serverTimestamp, remove, off, query, orderByChild,
-  limitToLast
+  onDisconnect, serverTimestamp, remove
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 /* ============================================================
@@ -920,6 +878,7 @@ let isHost = false;
 let mySymbol = 'X';
 let gameId = null;
 let statsUpdatedForGame = null;
+let resultShownForGame = null;
 let soundEnabled = true;
 let musicEnabled = false;
 let reduceMotion = false;
@@ -928,9 +887,9 @@ let authReady = false;
 
 const AVATARS = ['😎','🦊','🐼','🐸','🚀','🔥','💎','🌟','🎮','🧠','🐯','🦄'];
 const WIN_COMBOS = [
-  [0,1,2],[3,4,5],[6,7,8], // rows
-  [0,3,6],[1,4,7],[2,5,8], // cols
-  [0,4,8],[2,4,6]          // diagonals
+  [0,1,2],[3,4,5],[6,7,8],
+  [0,3,6],[1,4,7],[2,5,8],
+  [0,4,8],[2,4,6]
 ];
 
 /* ============================================================
@@ -980,23 +939,14 @@ function playSound(type) {
     osc.connect(gain);
     gain.connect(ctx.destination);
     gain.gain.value = 0.08;
-    if (type === 'move') {
-      osc.frequency.value = 440;
-      osc.type = 'sine';
-    } else if (type === 'win') {
-      osc.frequency.value = 660;
-      osc.type = 'triangle';
-    } else if (type === 'lose') {
-      osc.frequency.value = 220;
-      osc.type = 'sawtooth';
-    } else if (type === 'draw') {
-      osc.frequency.value = 330;
-      osc.type = 'sine';
-    }
+    if (type === 'move') { osc.frequency.value = 440; osc.type = 'sine'; }
+    else if (type === 'win') { osc.frequency.value = 660; osc.type = 'triangle'; }
+    else if (type === 'lose') { osc.frequency.value = 220; osc.type = 'sawtooth'; }
+    else { osc.frequency.value = 330; osc.type = 'sine'; }
     osc.start();
     gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
     osc.stop(ctx.currentTime + 0.3);
-  } catch (e) { /* audio not supported */ }
+  } catch (e) { /* ignore */ }
 }
 
 /* ============================================================
@@ -1006,7 +956,8 @@ function isConfigValid() {
   return firebaseConfig.apiKey &&
     !firebaseConfig.apiKey.includes('YOUR_') &&
     firebaseConfig.databaseURL &&
-    !firebaseConfig.databaseURL.includes('YOUR_');
+    !firebaseConfig.databaseURL.includes('YOUR_') &&
+    firebaseConfig.projectId;
 }
 
 async function initFirebase() {
@@ -1026,31 +977,24 @@ async function initFirebase() {
     auth = getAuth(app);
     db = getDatabase(app);
 
-    // Load preferences
     loadPreferences();
 
-    // Sign in anonymously
     const cred = await signInAnonymously(auth);
     currentUser = cred.user;
     authReady = true;
 
-    // Load or create profile
     await loadOrCreateProfile();
-
-    // Check for an active room to restore
     await tryRestoreActiveRoom();
 
-    // If no active room, go home
     if (!currentRoomCode) {
       showScreen('screen-home');
       updateHomeUI();
     }
   } catch (err) {
     console.error('Firebase init error:', err);
-    $('splash-status').textContent = 'Connection failed. Retrying…';
+    $('splash-status').textContent = 'Connection failed';
     $('splash-spinner').style.display = 'none';
     toast('Firebase initialization failed: ' + err.message, 'error', 6000);
-    // Show setup screen with error
     showScreen('screen-setup');
     const box = document.querySelector('#screen-setup .setup-box');
     if (box) {
@@ -1058,6 +1002,7 @@ async function initFirebase() {
       errEl.className = 'mt-16';
       errEl.style.color = 'var(--danger)';
       errEl.style.fontSize = '0.85rem';
+      errEl.style.wordBreak = 'break-word';
       errEl.textContent = 'Error: ' + err.message;
       box.prepend(errEl);
     }
@@ -1074,23 +1019,16 @@ async function loadOrCreateProfile() {
   if (snap.exists()) {
     playerProfile = snap.val();
   } else {
-    // Create new profile
     const nickname = 'Player' + Math.floor(1000 + Math.random() * 9000);
     const avatar = AVATARS[Math.floor(Math.random() * AVATARS.length)];
     const profile = {
-      nickname,
-      avatar,
-      totalWins: 0,
-      totalLosses: 0,
-      totalDraws: 0,
-      gamesPlayed: 0,
-      lastGameId: null,
-      createdAt: Date.now()
+      nickname, avatar,
+      totalWins: 0, totalLosses: 0, totalDraws: 0, gamesPlayed: 0,
+      lastGameId: null, createdAt: Date.now()
     };
     await set(playerRef, profile);
     playerProfile = profile;
   }
-  // Ensure defaults
   if (playerProfile.totalWins === undefined) playerProfile.totalWins = 0;
   if (playerProfile.totalLosses === undefined) playerProfile.totalLosses = 0;
   if (playerProfile.totalDraws === undefined) playerProfile.totalDraws = 0;
@@ -1100,7 +1038,7 @@ async function loadOrCreateProfile() {
 }
 
 /* ============================================================
-   PREFERENCES (local only — not multiplayer state)
+   PREFERENCES
    ============================================================ */
 function loadPreferences() {
   try {
@@ -1108,7 +1046,6 @@ function loadPreferences() {
     soundEnabled = prefs.sound !== false;
     musicEnabled = prefs.music === true;
     reduceMotion = prefs.reduceMotion === true;
-    if (reduceMotion) document.documentElement.style.setProperty('--reduce-motion', '1');
   } catch (e) { /* ignore */ }
 }
 
@@ -1123,10 +1060,7 @@ function savePreferences() {
 function togglePref(key) {
   if (key === 'sound') soundEnabled = !soundEnabled;
   if (key === 'music') musicEnabled = !musicEnabled;
-  if (key === 'reduceMotion') {
-    reduceMotion = !reduceMotion;
-    document.documentElement.style.setProperty('--reduce-motion', reduceMotion ? '1' : '0');
-  }
+  if (key === 'reduceMotion') reduceMotion = !reduceMotion;
   savePreferences();
   updateSettingsUI();
 }
@@ -1144,14 +1078,12 @@ function updateHomeUI() {
 }
 
 /* ============================================================
-   ROOM CODE GENERATION & CREATION
+   ROOM CODE
    ============================================================ */
 function generateRoomCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let code = '';
-  for (let i = 0; i < 6; i++) {
-    code += chars[Math.floor(Math.random() * chars.length)];
-  }
+  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
   return code;
 }
 
@@ -1180,11 +1112,9 @@ async function createRoom() {
     };
     const result = await runTransaction(roomRef, (current) => {
       if (current === null) return newRoom;
-      return; // abort — code collision
+      return;
     });
-    if (result.committed) {
-      return code;
-    }
+    if (result.committed) return code;
   }
   throw new Error('Could not generate a unique room code. Please try again.');
 }
@@ -1193,21 +1123,17 @@ async function createRoom() {
    MATCHMAKING
    ============================================================ */
 async function handlePlayOnline() {
-  const btn = document.querySelector('#screen-home .menu-btn');
   if (!authReady || !currentUser) {
-    toast('Not authenticated. Please wait.', 'error');
+    toast('Not authenticated yet. Please wait.', 'error');
     return;
   }
   showScreen('screen-online');
   $('matchmaking-title').textContent = 'Finding an opponent…';
   $('matchmaking-sub').textContent = 'Searching for players';
   $('matchmaking-queue-info').textContent = '';
-  $('screen-online').querySelector('.spinner').style.display = 'block';
 
-  // Clear any stale matchmaking entry for this user
   await removeUserMatchmakingEntries();
 
-  // Try to find an existing waiting room
   try {
     const snap = await get(ref(db, 'matchmaking'));
     const entries = snap.val() || {};
@@ -1215,7 +1141,6 @@ async function handlePlayOnline() {
       e.status === 'waiting' && e.uid !== currentUser.uid && e.roomCode
     );
     if (candidates.length > 0) {
-      // Try to claim the first candidate
       for (const [id, entry] of candidates) {
         const claimResult = await runTransaction(ref(db, 'matchmaking/' + id), (cur) => {
           if (!cur) return;
@@ -1224,17 +1149,15 @@ async function handlePlayOnline() {
           return { ...cur, status: 'matched', guestId: currentUser.uid, matchedAt: Date.now() };
         });
         if (claimResult.committed) {
-          // Join the room
           const joined = await joinRoomAsGuest(entry.roomCode);
           if (joined) {
-            remove(ref(db, 'matchmaking/' + id));
+            remove(ref(db, 'matchmaking/' + id)).catch(() => {});
             return;
           }
         }
       }
     }
 
-    // No candidate — create a room and advertise in matchmaking
     const code = await createRoom();
     const matchmakingRef = ref(db, 'matchmaking/' + code);
     await set(matchmakingRef, {
@@ -1244,7 +1167,6 @@ async function handlePlayOnline() {
       createdAt: Date.now()
     });
 
-    // Listen for a guest joining
     setupMatchmakingListener(code, matchmakingRef);
     $('matchmaking-queue-info').textContent = 'Room code: ' + code + ' — waiting for a player…';
 
@@ -1260,9 +1182,7 @@ async function removeUserMatchmakingEntries() {
     const snap = await get(ref(db, 'matchmaking'));
     const entries = snap.val() || {};
     for (const [id, e] of Object.entries(entries)) {
-      if (e.uid === currentUser.uid) {
-        await remove(ref(db, 'matchmaking/' + id));
-      }
+      if (e.uid === currentUser.uid) await remove(ref(db, 'matchmaking/' + id));
     }
   } catch (e) { /* ignore */ }
 }
@@ -1273,19 +1193,15 @@ function setupMatchmakingListener(code, matchmakingRef) {
     const data = snap.val();
     if (!data) return;
     if (data.status === 'matched' && data.guestId && data.guestId !== currentUser.uid) {
-      // Guest has joined
       if (matchmakingUnsubscribe) { matchmakingUnsubscribe(); matchmakingUnsubscribe = null; }
       remove(matchmakingRef).catch(() => {});
       enterRoomAsHost(code);
     }
   });
 
-  // Timeout after 2 minutes
   if (matchmakingTimeout) clearTimeout(matchmakingTimeout);
   matchmakingTimeout = setTimeout(() => {
-    if (matchmakingUnsubscribe) {
-      cancelMatchmaking(true);
-    }
+    if (matchmakingUnsubscribe) cancelMatchmaking(true);
   }, 120000);
 }
 
@@ -1298,7 +1214,7 @@ async function cancelMatchmaking(silent = false) {
 }
 
 /* ============================================================
-   FRIEND ROOM: CREATE / JOIN
+   FRIEND ROOM
    ============================================================ */
 async function handleCreateRoom() {
   const btn = $('btn-create-room');
@@ -1334,31 +1250,16 @@ async function handleJoinRoom() {
   try {
     const roomRef = ref(db, 'rooms/' + code);
     const snap = await get(roomRef);
-    if (!snap.exists()) {
-      errEl.textContent = 'Room not found. Check the code and try again.';
-      return;
-    }
+    if (!snap.exists()) { errEl.textContent = 'Room not found. Check the code and try again.'; return; }
     const room = snap.val();
-    if (room.hostId === currentUser.uid) {
-      errEl.textContent = 'You cannot join your own room.';
-      return;
-    }
-    if (room.status === 'finished') {
-      errEl.textContent = 'This room has already finished its match.';
-      return;
-    }
-    if (room.guestId) {
-      errEl.textContent = 'This room is already full.';
-      return;
-    }
-    if (room.status !== 'waiting') {
-      errEl.textContent = 'This room is not accepting players right now.';
-      return;
-    }
+    if (room.hostId === currentUser.uid) { errEl.textContent = 'You cannot join your own room.'; return; }
+    if (room.status === 'finished') { errEl.textContent = 'This room has already finished its match.'; return; }
+    if (room.guestId) { errEl.textContent = 'This room is already full.'; return; }
+    if (room.status !== 'waiting') { errEl.textContent = 'This room is not accepting players right now.'; return; }
 
     const joined = await joinRoomAsGuest(code);
     if (joined) {
-      showScreen('screen-waiting'); // will transition to game via listener
+      showScreen('screen-waiting');
       setupRoomListener(code);
     } else {
       errEl.textContent = 'Could not join. The room may have just filled up.';
@@ -1408,17 +1309,14 @@ async function enterRoomAsHost(code) {
 }
 
 /* ============================================================
-   WAITING ROOM UI
+   WAITING ROOM
    ============================================================ */
 function showWaitingRoom(code, host) {
   showScreen('screen-waiting');
   $('waiting-code').textContent = code;
-
-  // Host info
   $('waiting-host-avatar').textContent = playerProfile.avatar || '😎';
   $('waiting-host-name').textContent = (playerProfile.nickname || 'You') + (host ? ' (You)' : '');
-
-  // Guest placeholder
+  $('waiting-guest').classList.add('empty');
   $('waiting-guest').innerHTML = `
     <div class="avatar" style="background:var(--bg-card2)">👤</div>
     <div style="flex:1">
@@ -1426,14 +1324,7 @@ function showWaitingRoom(code, host) {
       <div class="slot-name">Waiting for opponent…</div>
     </div>
     <div class="pulse-dot"></div>`;
-
-  // Setup presence
   setupPresence(code, currentUser.uid);
-
-  // If we're the guest, update the guest slot
-  if (!host) {
-    // This is handled by room listener
-  }
 }
 
 async function copyRoomCode() {
@@ -1442,7 +1333,6 @@ async function copyRoomCode() {
     await navigator.clipboard.writeText(code);
     toast('Room code copied!', 'success');
   } catch (e) {
-    // Fallback
     const ta = document.createElement('textarea');
     ta.value = code;
     document.body.appendChild(ta);
@@ -1458,21 +1348,17 @@ async function shareRoom() {
   const url = window.location.href.split('?')[0];
   const text = `Join my Tic Tac Toe game! Room code: ${code}\n${url}`;
   if (navigator.share) {
-    try {
-      await navigator.share({ title: 'Tic Tac Toe Online', text, url });
-    } catch (e) { /* cancelled */ }
+    try { await navigator.share({ title: 'Tic Tac Toe Online', text, url }); } catch (e) {}
   } else {
     try {
       await navigator.clipboard.writeText(text);
-      toast('Invitation copied to clipboard!', 'success');
-    } catch (e) {
-      toast('Could not share. Code: ' + code, 'info');
-    }
+      toast('Invitation copied!', 'success');
+    } catch (e) { toast('Code: ' + code, 'info'); }
   }
 }
 
 /* ============================================================
-   ROOM LISTENER & GAME RENDERING
+   ROOM LISTENER
    ============================================================ */
 function setupRoomListener(code) {
   if (roomUnsubscribe) { roomUnsubscribe(); roomUnsubscribe = null; }
@@ -1480,7 +1366,6 @@ function setupRoomListener(code) {
   roomUnsubscribe = onValue(ref(db, 'rooms/' + code), (snap) => {
     const room = snap.val();
     if (!room) {
-      // Room was deleted
       toast('The room was closed.', 'error');
       cleanupRoom();
       showScreen('screen-home');
@@ -1490,26 +1375,17 @@ function setupRoomListener(code) {
     currentRoomCode = code;
     gameId = room.gameId;
 
-    // Determine my role and symbol
-    if (room.hostId === currentUser.uid) {
-      isHost = true;
-      mySymbol = 'X';
-    } else if (room.guestId === currentUser.uid) {
-      isHost = false;
-      mySymbol = 'O';
-    } else {
-      // Spectator or removed — shouldn't happen
+    if (room.hostId === currentUser.uid) { isHost = true; mySymbol = 'X'; }
+    else if (room.guestId === currentUser.uid) { isHost = false; mySymbol = 'O'; }
+    else {
       toast('You are no longer part of this room.', 'error');
       cleanupRoom();
       showScreen('screen-home');
       return;
     }
 
-    if (room.status === 'waiting') {
-      showWaitingRoomUI(room);
-    } else if (room.status === 'playing' || room.status === 'finished') {
-      renderGameScreen(room);
-    }
+    if (room.status === 'waiting') showWaitingRoomUI(room);
+    else if (room.status === 'playing' || room.status === 'finished') renderGameScreen(room);
   });
 }
 
@@ -1520,11 +1396,9 @@ function showWaitingRoomUI(room) {
   const hostIsMe = room.hostId === currentUser.uid;
   const guestIsMe = room.guestId === currentUser.uid;
 
-  // Host slot
   $('waiting-host-avatar').textContent = room.hostAvatar || '😎';
   $('waiting-host-name').textContent = (room.hostName || 'Host') + (hostIsMe ? ' (You)' : '');
 
-  // Guest slot
   if (room.guestId) {
     $('waiting-guest').classList.remove('empty');
     $('waiting-guest').innerHTML = `
@@ -1545,42 +1419,29 @@ function showWaitingRoomUI(room) {
       <div class="pulse-dot"></div>`;
   }
 
-  // Setup presence for me
   setupPresence(currentRoomCode, currentUser.uid);
-
-  // Setup opponent presence listener if opponent exists
   const opponentId = isHost ? room.guestId : room.hostId;
-  if (opponentId) {
-    listenOpponentPresence(currentRoomCode, opponentId);
-  }
+  if (opponentId) listenOpponentPresence(currentRoomCode, opponentId);
 }
 
+/* ============================================================
+   GAME RENDER
+   ============================================================ */
 function renderGameScreen(room) {
   showScreen('screen-game');
 
-  // Player chips
-  const hostIsMe = room.hostId === currentUser.uid;
-  const p1 = hostIsMe
-    ? { name: room.hostName, avatar: room.hostAvatar, sym: 'X', isMe: true }
-    : { name: room.hostName, avatar: room.hostAvatar, sym: 'X', isMe: false };
-  const p2 = hostIsMe
-    ? { name: room.guestName, avatar: room.guestAvatar, sym: 'O', isMe: false }
-    : { name: room.guestName, avatar: room.guestAvatar, sym: 'O', isMe: true };
-
-  $('game-p1-avatar').textContent = p1.avatar || '😎';
-  $('game-p1-name').textContent = p1.name || 'Host';
+  $('game-p1-avatar').textContent = room.hostAvatar || '😎';
+  $('game-p1-name').textContent = room.hostName || 'Host';
   $('game-p1-sym').textContent = 'X';
 
-  $('game-p2-avatar').textContent = p2.avatar || '👤';
-  $('game-p2-name').textContent = p2.name || 'Guest';
+  $('game-p2-avatar').textContent = room.guestAvatar || '👤';
+  $('game-p2-name').textContent = room.guestName || 'Guest';
   $('game-p2-sym').textContent = 'O';
 
-  // Highlight active player
   const activeSym = room.currentTurn;
   $('game-p1-chip').classList.toggle('active', activeSym === 'X');
   $('game-p2-chip').classList.toggle('active', activeSym === 'O');
 
-  // Turn indicator
   const turnEl = $('turn-indicator');
   if (room.status === 'finished') {
     turnEl.textContent = 'Match finished';
@@ -1596,15 +1457,10 @@ function renderGameScreen(room) {
     turnEl.className = 'turn-indicator waiting';
   }
 
-  // Board
   renderBoard(room.board, room.winningCombination);
 
-  // If game finished, show result after a short delay
-  if (room.status === 'finished') {
-    handleGameFinished(room);
-  }
+  if (room.status === 'finished') handleGameFinished(room);
 
-  // Setup presence
   setupPresence(currentRoomCode, currentUser.uid);
   const opponentId = isHost ? room.guestId : room.hostId;
   if (opponentId) listenOpponentPresence(currentRoomCode, opponentId);
@@ -1623,26 +1479,20 @@ function renderBoard(board, winningCombination) {
       cell.textContent = val;
       cell.classList.add('taken', val === 'X' ? 'x' : 'o');
     }
-    if (winningCombination && winningCombination.includes(i)) {
-      cell.classList.add('win');
-    }
+    if (winningCombination && winningCombination.includes(i)) cell.classList.add('win');
     cell.addEventListener('click', () => submitMove(i));
     boardEl.appendChild(cell);
   });
 }
 
 /* ============================================================
-   MOVE SUBMISSION (TRANSACTION)
+   MOVE SUBMISSION
    ============================================================ */
 async function submitMove(index) {
   if (!currentRoom || currentRoom.status !== 'playing') return;
-  if (currentRoom.currentTurn !== mySymbol) {
-    toast("It's not your turn.", 'error');
-    return;
-  }
+  if (currentRoom.currentTurn !== mySymbol) { toast("It's not your turn.", 'error'); return; }
   if (currentRoom.board[index] !== '') return;
 
-  // Optimistically disable cell to prevent double taps
   const cell = document.querySelector(`.cell[data-index="${index}"]`);
   if (cell) cell.style.pointerEvents = 'none';
 
@@ -1657,9 +1507,7 @@ async function submitMove(index) {
       newBoard[index] = mySymbol;
 
       const win = checkWinner(newBoard);
-      let status = 'playing';
-      let winner = null;
-      let winningCombination = null;
+      let status = 'playing', winner = null, winningCombination = null;
       let currentTurn = mySymbol === 'X' ? 'O' : 'X';
 
       if (win) {
@@ -1674,22 +1522,13 @@ async function submitMove(index) {
       }
 
       return {
-        ...room,
-        board: newBoard,
-        currentTurn,
-        winner,
-        winningCombination,
-        status,
-        updatedAt: Date.now()
+        ...room, board: newBoard, currentTurn, winner,
+        winningCombination, status, updatedAt: Date.now()
       };
     });
 
-    if (result.committed) {
-      playSound('move');
-    } else {
-      // Transaction aborted — state changed
-      toast('Move rejected. The board may have changed.', 'error');
-    }
+    if (result.committed) playSound('move');
+    else toast('Move rejected. The board may have changed.', 'error');
   } catch (err) {
     console.error('Move error:', err);
     toast('Failed to submit move: ' + err.message, 'error');
@@ -1699,39 +1538,26 @@ async function submitMove(index) {
 function checkWinner(board) {
   for (const combo of WIN_COMBOS) {
     const [a, b, c] = combo;
-    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-      return combo;
-    }
+    if (board[a] && board[a] === board[b] && board[a] === board[c]) return combo;
   }
   return null;
 }
 
 /* ============================================================
-   GAME RESULT & STATS
+   GAME RESULT
    ============================================================ */
-let resultShownForGame = null;
-
 async function handleGameFinished(room) {
   if (resultShownForGame === room.gameId) return;
   resultShownForGame = room.gameId;
 
-  // Determine result for me
   let myResult;
-  if (room.winner === 'draw') {
-    myResult = 'draw';
-  } else if (room.winner === mySymbol) {
-    myResult = 'win';
-  } else {
-    myResult = 'loss';
-  }
+  if (room.winner === 'draw') myResult = 'draw';
+  else if (room.winner === mySymbol) myResult = 'win';
+  else myResult = 'loss';
 
-  // Update stats once
   await updateStats(myResult, room.gameId);
 
-  // Show result screen after a brief delay so players see the final board
-  setTimeout(() => {
-    showResultScreen(myResult, room);
-  }, 900);
+  setTimeout(() => { showResultScreen(myResult, room); }, 900);
 }
 
 async function updateStats(result, gid) {
@@ -1742,25 +1568,18 @@ async function updateStats(result, gid) {
     const playerRef = ref(db, 'players/' + currentUser.uid);
     await runTransaction(playerRef, (profile) => {
       if (!profile) return;
-      if (profile.lastGameId === gid) return; // already counted
-      const wins = (profile.totalWins || 0) + (result === 'win' ? 1 : 0);
-      const losses = (profile.totalLosses || 0) + (result === 'loss' ? 1 : 0);
-      const draws = (profile.totalDraws || 0) + (result === 'draw' ? 1 : 0);
+      if (profile.lastGameId === gid) return;
       return {
         ...profile,
-        totalWins: wins,
-        totalLosses: losses,
-        totalDraws: draws,
+        totalWins: (profile.totalWins || 0) + (result === 'win' ? 1 : 0),
+        totalLosses: (profile.totalLosses || 0) + (result === 'loss' ? 1 : 0),
+        totalDraws: (profile.totalDraws || 0) + (result === 'draw' ? 1 : 0),
         gamesPlayed: (profile.gamesPlayed || 0) + 1,
         lastGameId: gid
       };
     });
-    // Refresh local profile
     const snap = await get(playerRef);
-    if (snap.exists()) {
-      playerProfile = snap.val();
-      updateHomeUI();
-    }
+    if (snap.exists()) { playerProfile = snap.val(); updateHomeUI(); }
   } catch (err) {
     console.error('Stats update error:', err);
   }
@@ -1768,7 +1587,6 @@ async function updateStats(result, gid) {
 
 function showResultScreen(result, room) {
   showScreen('screen-result');
-
   const iconEl = $('result-icon');
   const titleEl = $('result-title');
   const subEl = $('result-sub');
@@ -1798,12 +1616,10 @@ function showResultScreen(result, room) {
     playSound('draw');
   }
 
-  // Updated stats
   $('result-wins').textContent = playerProfile.totalWins || 0;
   $('result-losses').textContent = playerProfile.totalLosses || 0;
   $('result-draws').textContent = playerProfile.totalDraws || 0;
 
-  // Rematch status
   $('rematch-status').textContent = '';
   $('btn-rematch').disabled = false;
   $('btn-rematch').textContent = 'Rematch';
@@ -1820,13 +1636,12 @@ async function requestRematch() {
       if (!room) return;
       if (room.status !== 'finished') return;
       if (!room.rematchRequests) room.rematchRequests = { host: false, guest: false };
-      if (room.rematchRequests[role]) return; // already requested
+      if (room.rematchRequests[role]) return;
       const updated = {
         ...room,
         rematchRequests: { ...room.rematchRequests, [role]: true },
         updatedAt: Date.now()
       };
-      // If both requested, reset immediately
       if (updated.rematchRequests.host && updated.rematchRequests.guest) {
         updated.board = Array(9).fill('');
         updated.currentTurn = 'X';
@@ -1859,14 +1674,8 @@ function setupPresence(code, uid) {
 
   presenceUnsubscribe = onValue(connectedRef, (snap) => {
     if (snap.val() === true) {
-      onDisconnect(presRef).set({
-        connected: false,
-        lastSeen: serverTimestamp()
-      });
-      set(presRef, {
-        connected: true,
-        lastSeen: serverTimestamp()
-      });
+      onDisconnect(presRef).set({ connected: false, lastSeen: serverTimestamp() });
+      set(presRef, { connected: true, lastSeen: serverTimestamp() });
     }
   });
 }
@@ -1893,15 +1702,11 @@ function listenOpponentPresence(code, opponentId) {
    ACTIVE ROOM RESTORE
    ============================================================ */
 async function setActiveRoom(code) {
-  try {
-    await set(ref(db, `players/${currentUser.uid}/activeRoom`), code);
-  } catch (e) { /* ignore */ }
+  try { await set(ref(db, `players/${currentUser.uid}/activeRoom`), code); } catch (e) {}
 }
 
 async function clearActiveRoom() {
-  try {
-    await remove(ref(db, `players/${currentUser.uid}/activeRoom`));
-  } catch (e) { /* ignore */ }
+  try { await remove(ref(db, `players/${currentUser.uid}/activeRoom`)); } catch (e) {}
 }
 
 async function tryRestoreActiveRoom() {
@@ -1911,16 +1716,12 @@ async function tryRestoreActiveRoom() {
     if (!code) return;
 
     const roomSnap = await get(ref(db, 'rooms/' + code));
-    if (!roomSnap.exists()) {
-      await clearActiveRoom();
-      return;
-    }
+    if (!roomSnap.exists()) { await clearActiveRoom(); return; }
     const room = roomSnap.val();
     if (room.hostId !== currentUser.uid && room.guestId !== currentUser.uid) {
       await clearActiveRoom();
       return;
     }
-    // Restore
     currentRoomCode = code;
     setupRoomListener(code);
     toast('Restored your active match.', 'success');
@@ -1971,21 +1772,16 @@ function updateSettingsUI() {
   $('settings-avatar').textContent = playerProfile.avatar || '😎';
   $('settings-nickname').value = playerProfile.nickname || '';
 
-  // Avatar picker
   const picker = $('avatar-picker');
   picker.innerHTML = '';
   AVATARS.forEach(a => {
     const el = document.createElement('div');
     el.className = 'avatar-option' + (a === playerProfile.avatar ? ' selected' : '');
     el.textContent = a;
-    el.onclick = () => {
-      playerProfile.avatar = a;
-      updateSettingsUI();
-    };
+    el.onclick = () => { playerProfile.avatar = a; updateSettingsUI(); };
     picker.appendChild(el);
   });
 
-  // Toggles
   $('toggle-sound').classList.toggle('on', soundEnabled);
   $('toggle-music').classList.toggle('on', musicEnabled);
   $('toggle-reduce-motion').classList.toggle('on', reduceMotion);
@@ -1999,8 +1795,7 @@ async function saveProfileSettings() {
   }
   try {
     await update(ref(db, 'players/' + currentUser.uid), {
-      nickname,
-      avatar: playerProfile.avatar
+      nickname, avatar: playerProfile.avatar
     });
     playerProfile.nickname = nickname;
     updateHomeUI();
@@ -2013,9 +1808,7 @@ async function saveProfileSettings() {
 
 function resetPreferences() {
   if (!confirm('Reset all local preferences?')) return;
-  soundEnabled = true;
-  musicEnabled = false;
-  reduceMotion = false;
+  soundEnabled = true; musicEnabled = false; reduceMotion = false;
   savePreferences();
   updateSettingsUI();
   toast('Preferences reset.', 'success');
@@ -2088,7 +1881,7 @@ async function shareResult() {
 }
 
 /* ============================================================
-   STARTUP
+   EXPORT TO WINDOW
    ============================================================ */
 window.showScreen = showScreen;
 window.handlePlayOnline = handlePlayOnline;
@@ -2107,13 +1900,10 @@ window.togglePref = togglePref;
 window.saveProfileSettings = saveProfileSettings;
 window.resetPreferences = resetPreferences;
 
-// Start the app
+/* ============================================================
+   STARTUP
+   ============================================================ */
 initFirebase();
-
-// Handle back button on Android (optional)
-window.addEventListener('popstate', () => {
-  // Simple back navigation
-});
 </script>
 </body>
-  </html>
+</html>
